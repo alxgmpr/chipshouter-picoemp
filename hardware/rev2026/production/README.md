@@ -1,7 +1,7 @@
 # Fabrication outputs
 
 Generated from `picoemp-rev2026.kicad_pcb` / `.kicad_sch` at the current
-`rev2026` HEAD, **2026-08-08**, with KiCad 10 `kicad-cli`.
+`rev2026` HEAD, **2026-12-16**, with KiCad nightly (10.99) `kicad-cli`.
 
 These outputs use **Rev B designators** — `J3` is the trigger SMA, `J4` is the
 HV terminal block, `J5`/`J6` are the two headers. Anything labelled `P1`/`P2`/`P3`
@@ -23,13 +23,10 @@ predates Rev B and is wrong.
 - **Review the gerbers in KiCad's Gerber Viewer, including the drill file,
   before you order.** Nobody has fabbed from *these* files yet; board #1 was
   built from an earlier, different layout.
-- **Read [`../docs/open-issues.md`](../docs/open-issues.md) first.** Several
-  known-imperfect items are not DRC violations and will not show up in any
-  automated check — in particular `MH1`'s screw head clearing `R5` by 0.090 mm,
-  and three parts intruding on the shield's rim band.
+- **Read [`../docs/open-issues.md`](../docs/open-issues.md) first.** It lists
+  what no automated check covers. The shield fit was checked in 3D on 2026-12-16
+  and nothing overlaps.
 - **`J5` and `J6` have no MPN.** Generic 2.54 mm headers, cut from a strip.
-- **Mounting holes are `MountingHole_3.2mm_M3` but the 1551G shield takes #4
-  screws.** Reconcile before ordering hardware.
 
 ## Regenerating
 
