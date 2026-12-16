@@ -158,9 +158,18 @@ def test_q2_has_no_unverified_clearance_exception():
 
 
 def test_edge_mount_sma_exception_covers_both_connectors():
-    """J1 and J4 are both edge-launch SMAs whose pads must reach the board edge."""
+    """J1 and J3 are both edge-launch SMAs whose pads must reach the board edge.
+
+    Rev B moved the trigger SMA from J4 to J3; J4 is now the HV terminal block
+    and must not carry an edge exception.
+    """
     dru = conftest.PRO.with_suffix('.kicad_dru').read_text()
-    for ref in ('J1', 'J4'):
+    rules = '\n'.join(l for l in dru.splitlines() if not l.lstrip().startswith('#'))
+    assert "memberOfFootprint('J4')" not in rules, (
+        'J4 is the HV terminal block since Rev B, not an SMA; an edge-clearance '
+        'exception for it is a stale designator'
+    )
+    for ref in ('J1', 'J3'):
         assert f"memberOfFootprint('{ref}')" in dru, (
             f'{ref} is an edge-mount SMA but has no copper-to-edge exception; '
             'its pads will flag against the 0.5 mm board constraint'

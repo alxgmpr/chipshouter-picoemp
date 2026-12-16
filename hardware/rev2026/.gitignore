@@ -9,6 +9,9 @@ analysis/
 # re-download and re-axe these.
 lib/models/Hammond_*.step
 lib/models/SMA_Linx_*.step
+# Phoenix's STEP for MKDSN 1,5/2-5,08 (item 1729128): download it from
+# phoenixcontact.com and save it under this name.
+lib/models/Phoenix_*.step
 
 # Regenerable: plugin output. See production/README.md.
 bom/ibom.html

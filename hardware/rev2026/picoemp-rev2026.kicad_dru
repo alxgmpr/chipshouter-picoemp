@@ -46,7 +46,7 @@
 # HV copper should also keep away from the exposed cut edge. Scoped to TRACKS
 # and VIAS only -- i.e. to routed copper, where the designer has a choice.
 #
-# Pads are excluded deliberately: J1 and J4 are edge-mount SMAs and their pads
+# Pads are excluded deliberately: J1 and J3 are edge-mount SMAs and their pads
 # are *required* to reach the board edge; that is what an edge-launch connector
 # is. An earlier version of this rule applied to all HV items and flagged J1 as
 # a violation, which was the rule being wrong rather than the layout.
@@ -109,12 +109,19 @@
 # Documented exceptions -- must stay BELOW the broad rules to take effect
 # ---------------------------------------------------------------------------
 
-# J1 and J4 are Amphenol 132289 edge-mount SMAs. Their pads straddle the board
-# edge by design: the connector clamps the 1.6 mm edge and the pads must run out
-# to it. The global 0.5 mm copper-to-edge constraint is meaningless for them.
+# J1 and J3 are TE/Linx CONSMA020.062-G edge-mount SMAs. Their pads straddle the
+# board edge by design: the connector clamps the 1.6 mm edge and the pads must
+# run out to it. The global 0.5 mm copper-to-edge constraint is meaningless for
+# them.
+#
+# This rule named J4 until 2026-12-16. Rev B re-designated the trigger SMA from
+# J4 to J3 and the rule was not followed through, so it silently stopped covering
+# it and J3 had been pulled 0.428 mm inboard to pass DRC. Confirmed to fire: with
+# J3's origin on the edge and the rule still naming J4, DRC reports 5
+# copper_edge_clearance errors on J3's pads; naming J3 clears all 5.
 (rule "Edge-mount SMA pads may reach the board edge"
 	(constraint edge_clearance (min 0mm))
-	(condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J4')"))
+	(condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J3')"))
 
 # T1/T2 are ATB322524-0110 transformers. Primary-to-secondary spacing inside the
 # package is 0.770 mm, below the 1 mm barrier. That is the part's own geometry,

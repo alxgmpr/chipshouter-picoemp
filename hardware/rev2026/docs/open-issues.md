@@ -1,43 +1,49 @@
 # Open issues — Rev-2026
 
 Known-imperfect things in the current design. Both gates pass
-(90 tests; DRC 0 violations, 0 unconnected, 0 schematic-parity issues), so
+(93 of 95 tests — see ERC below; DRC 0 violations, 0 unconnected, 0 schematic-parity issues), so
 nothing here is a DRC failure — these are the problems no rule models.
 
-Last reviewed 2026-08-08.
+Last reviewed 2026-12-16.
 
 ---
 
 ## Layout
 
-**`MH1`'s screw head clears `R5` by 0.090 mm.** MH1 is at (136.140, 126.022); a
-#4 head (≈2.75 mm radius) reaches to within 0.090 mm of `R5`'s nearest pad edge
-and 0.344 mm of `D4`'s. Measured pad-rectangle edge to hole centre, so this is
-real geometry, not a courtyard approximation. `R5` is the one to move. No DRC
-rule models a screw head.
+**Shield fit, measured in 3D on 2026-12-16.** The board was exported to STEP,
+Hammond's 1551G model placed on it, and every part checked for overlapping
+volume against the box and against every other part. **Nothing overlaps.**
+Smallest gaps to the box:
 
-**Three parts intrude on the shield's rim band.** The rim contacts across the
-2.635 mm wall band with a chamfer inboard. Measured as courtyard bounding box
-against the nominal interior rectangle — **the chamfer is not modelled**, so
-intrusions under ~0.6 mm may well clear in reality:
-
-| Part | Side | Intrusion |
+| Part | Gap | |
 |---|---|---|
-| `R6` | north | 0.912 mm |
-| `C3` | south | 0.803 mm |
-| `D3` / `D4` / `D5` | north | 0.257 mm each |
-| `J5` | north | grazes the outer face by 0.148 mm |
-| `J1` | south | full wall depth — the intended SMA pass-through, matching the silk gap |
+| `J5` | 0.35 mm | outside the north wall |
+| `R6` | 0.39 mm | |
+| `J1` | 0.50 mm | the SMA pass-through in the south wall |
+| `C3` | 0.56 mm | |
+| `D3` / `D4` / `D5` | 0.72 mm | |
+| `Q2` | 0.86 mm | |
+| `J4` | 1.03 mm | under an internal standoff — see design-notes.md |
 
-`R6` and `C3` are the two worth moving. Everything else clears, including `Q2`
-(1.327 mm), `J4` (1.095), `Q1` (2.243) and `SW3` (6.717).
+An earlier courtyard-based estimate listed `R6`, `C3` and `D3`/`D4`/`D5` as
+intruding on the rim band. In 3D they clear.
 
-**Mounting-hole size mismatch.** The MH footprints are `MountingHole_3.2mm_M3`,
-sized for M3, but the 1551G takes #4 screws. Reconcile before ordering hardware.
+**`MH1` and `R5` are fine.** The #4 screws enter from the underside, so the head
+is never near `R5`. `R5` is 1.55 mm from the box and 1.39 mm from the screw
+shank. The Ø3.2 holes are a clearance fit for a #4 screw (2.85 mm); the `M3` in
+the footprint name is only a name.
 
-**Two conflicting revision stamps on silk.** `"PicoEMP 2026 / Alex Gompper /
-Rev B 3.8.2026"` at (143.2, 99.3) and `"… Rev B 28.7.2026"` at (123.9, 89.8).
-Same revision, different dates. One should go.
+**The lid is not modelled.** Hammond's lid STEP was not available, so the
+underside cover's inner recess is unverified. `J4`'s pins stand 1.9 mm below the
+board and are the only thing under it.
+
+**The outline's north-east corner is off-square.** The north edge runs from
+(131.390, 45.272) to (143.402, 45.298) and the east edge from (144.400, 46.298)
+to (144.390, 166.272) — 0.026 mm and 0.010 mm out. Harmless; square it when the
+outline is next touched.
+
+**The revision stamp is on silk twice**, both reading `Rev B 28.7.2026`. One
+should go.
 
 ---
 
@@ -103,6 +109,13 @@ The defect did not manifest on board #1 under stock firmware.
 
 ## ERC
 
+**1 error under the current KiCad nightly (10.99):** `pin_to_pin` — `U1` pin 3
+(`GND`) and pin 33 (`AGND`) are both typed power output and are tied together.
+The schematic has not changed since ERC last passed, so this is the newer ERC
+being stricter. It fails `tests/test_netlist.py::test_erc_clean`.
+
 **1 warning:** `unconnected_wire_endpoint` at (318.77 mm, 236.22 mm) — a
-dangling 1.27 mm horizontal wire stub. Harmless, but it is the only thing
-between here and a clean ERC.
+dangling 1.27 mm horizontal wire stub. Harmless.
+
+`tests/test_plugin_paths.py` also fails on a machine without the `kicad-happy`
+plugin installed. Neither failure concerns the board.

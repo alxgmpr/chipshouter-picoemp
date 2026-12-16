@@ -1920,7 +1920,7 @@
 	(footprint "picoemp:SMA_Linx_CONSMA020_062_G_EdgeMount"
 		(layer "F.Cu")
 		(uuid "23c8bd9f-3651-40e2-a9db-821bd9071b8a")
-		(at 137.4 45.7 -90)
+		(at 137.4 45.272 -90)
 		(descr "TE Connectivity / Linx CONSMA020.062-G -- SMA jack (female socket), PCB edge mount, end launch, 50 ohm, for 0.062 in (1.57 mm) board. 500 V RMS, DC-18 GHz, -65 to +165 C. Land pattern taken from the recommended footprint on sheet 2 of ENG_DS_L9000279-01_A: centre pad 5.60 x 1.50, four ground pads 4.90 x 1.60 on a 8.52 mm pitch (+/-4.26), grounds on both copper layers because the connector straddles the board edge. ORIGIN IS AT THE BOARD EDGE, +X pointing into the board -- place the origin on Edge.Cuts. Copper is set back 0.100 mm from the origin so it does not overlap the edge graphic; KiCad flags a coincident pad even under a 0 mm edge rule, and fabs cannot plate right to a routed edge anyway. The stock Amphenol footprint uses the same trick with 0.090 mm. DigiKey 343-CONSMA020.062-G-ND.")
 		(tags "SMA edge mount end launch RF coaxial linx TE")
 		(property "Reference" "J3"
@@ -15113,7 +15113,7 @@
 		(layer "F.Cu")
 		(uuid "e7c2065e-9bd7-4d99-a246-8d5013974cd0")
 		(at 132.6 158 90)
-		(descr "Phoenix Contact MKDSN 1,5/2-5,08 -- COMBICON Terminals S, 2 positions, 5.08 mm pitch, horizontal wire entry (0 deg), screw with tension sleeve. Body 10.16 (w) x 8.15 (l) x 13.5 (h), installed height 10, solder pin 3.5 long, pin 0.5 x 1.0, PCB hole 1.3. Insulation coordination per IEC 60664-1: 630 V at II/2, 400 V at III/2, 250 V at III/3, 4 kV rated surge throughout; material group I, CTI 600, clearance 3, creepage 3.2. cULus 300 V / 10 A, VDE 400 V / 17.5 A. Copper is identical to the stock MKDS footprint (1.3 drill, 2.6 pad, 5.08 pitch) so it is drop-in on that land. NOTE: the datasheet gives body depth 8.15 but does not publish where the pins sit within it; the outline here keeps the rear edge where the MKDS had it and pulls the front in by 1.65. That affects silk and courtyard only, never copper. Item 1548128 (SPE variant).")
+		(descr "Phoenix Contact MKDSN 1,5/2-5,08 -- COMBICON Terminals S, 2 positions, 5.08 mm pitch, horizontal wire entry (0 deg), screw with tension sleeve. Body 10.16 (w) x 8.15 (l) x 13.5 (h), installed height 10, solder pin 3.5 long, pin 0.5 x 1.0, PCB hole 1.3. Insulation coordination per IEC 60664-1: 630 V at II/2, 400 V at III/2, 250 V at III/3, 4 kV rated surge throughout; material group I, CTI 600, clearance 3, creepage 3.2. cULus 300 V / 10 A, VDE 400 V / 17.5 A. Copper is identical to the stock MKDS footprint (1.3 drill, 2.6 pad, 5.08 pitch) so it is drop-in on that land. Outline and pin position are from Phoenix's own STEP for item 1729128: the pin row sits 4.05 from the wire-entry face and 4.10 from the back, and the body stands 9.97 above the board. The 13.5 height includes the 3.5 solder pins. Item 1548128 (SPE variant).")
 		(tags "THT terminal block Phoenix MKDSN COMBICON pitch 5.08mm")
 		(property "Reference" "J4"
 			(at -3.93 -0.01 180)
@@ -15234,8 +15234,8 @@
 			(uuid "a0845a53-acc9-4f69-b48b-a61bb21747a0")
 		)
 		(fp_rect
-			(start -2.65 -5.31)
-			(end 7.73 3.06)
+			(start -2.65 -4.21)
+			(end 7.73 4.16)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -15245,8 +15245,8 @@
 			(uuid "5f0a7d15-fd9d-49ec-8391-11ad838d9d37")
 		)
 		(fp_circle
-			(center -1.7 -3.75)
-			(end -1.45 -3.75)
+			(center -1.7 -3.25)
+			(end -1.45 -3.25)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -15256,8 +15256,8 @@
 			(uuid "452c8e3d-8a1c-4bf1-a94f-c796741e4b92")
 		)
 		(fp_rect
-			(start -2.9 -5.56)
-			(end 7.98 3.31)
+			(start -2.9 -4.46)
+			(end 7.98 4.41)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -15277,8 +15277,8 @@
 			(uuid "090ac5b0-a96e-4daf-9aaf-6922ddcc4164")
 		)
 		(fp_line
-			(start -2.04 2.45)
-			(end -2.54 2.95)
+			(start -2.04 3.55)
+			(end -2.54 4.05)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15287,8 +15287,8 @@
 			(uuid "b38f90be-1d29-4fdd-a0b5-59689bbb6b34")
 		)
 		(fp_rect
-			(start -2.54 -5.2)
-			(end 7.62 2.95)
+			(start -2.54 -4.1)
+			(end 7.62 4.05)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15343,9 +15343,9 @@
 			(uuid "dec16860-ef95-40e8-8c54-8348982f90f1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.step"
+		(model "${KIPRJMOD}/lib/models/Phoenix_MKDSN_1729128.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz -2.54 -4.05 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -28091,7 +28091,7 @@
 		(net "/TRIG_IN")
 		(layer "F.Cu")
 		(hatch none 0.1)
-		(priority 30004)
+		(priority 30002)
 		(attr
 			(teardrop
 				(type padvia)
@@ -28106,28 +28106,30 @@
 		)
 		(polygon
 			(pts
-				(xy 137.5 51.95) (xy 137.519339 51.843274) (xy 137.583863 51.71478) (xy 137.634214 51.648273) (xy 137.694798 51.585369)
-				(xy 137.76259 51.529822) (xy 137.838495 51.481681) (xy 137.915005 51.445568) (xy 137.997184 51.418976)
-				(xy 138.15 51.4) (xy 137.4 48.599) (xy 136.65 51.4) (xy 136.801781 51.418717) (xy 136.947772 51.474335)
-				(xy 137.082954 51.565642) (xy 137.196623 51.686998) (xy 137.24059 51.754614) (xy 137.273022 51.822401)
-				(xy 137.292594 51.885859) (xy 137.29996 51.945531) (xy 137.3 51.95)
+				(xy 137.5 51.722) (xy 137.519339 51.590501) (xy 137.586543 51.414529) (xy 137.637905 51.322404)
+				(xy 137.699584 51.233904) (xy 137.764392 51.159133) (xy 137.836504 51.093208) (xy 137.904626 51.045244)
+				(xy 137.977359 51.007884) (xy 138.044402 50.985339) (xy 138.114366 50.973513) (xy 138.15 50.972)
+				(xy 137.4 48.171) (xy 136.65 50.972) (xy 136.775407 50.990843) (xy 136.89983 51.047986) (xy 137.022951 51.146338)
+				(xy 137.139203 51.287232) (xy 137.235351 51.461611) (xy 137.269723 51.552861) (xy 137.291533 51.638585)
+				(xy 137.3 51.722)
 			)
 		)
 		(filled_polygon
 			(layer "F.Cu")
 			(pts
-				(xy 137.410131 48.638383) (xy 137.411302 48.641209) (xy 138.146524 51.387018) (xy 138.145353 51.395896)
-				(xy 138.138248 51.401346) (xy 138.136664 51.401655) (xy 137.997188 51.418975) (xy 137.997187 51.418975)
-				(xy 137.915001 51.445569) (xy 137.838484 51.481686) (xy 137.76259 51.529821) (xy 137.762586 51.529824)
-				(xy 137.694802 51.585364) (xy 137.634211 51.648275) (xy 137.583864 51.714777) (xy 137.583863 51.714779)
-				(xy 137.519339 51.843272) (xy 137.501742 51.940386) (xy 137.496894 51.947916) (xy 137.490229 51.95)
-				(xy 137.310857 51.95) (xy 137.302584 51.946573) (xy 137.299245 51.939733) (xy 137.292594 51.885861)
-				(xy 137.292594 51.885859) (xy 137.273022 51.822401) (xy 137.24059 51.754614) (xy 137.196623 51.686998)
-				(xy 137.196621 51.686996) (xy 137.19662 51.686994) (xy 137.08296 51.565648) (xy 137.082957 51.565645)
-				(xy 137.082956 51.565644) (xy 137.082954 51.565642) (xy 136.947772 51.474335) (xy 136.94777 51.474334)
-				(xy 136.947767 51.474332) (xy 136.947766 51.474331) (xy 136.801787 51.418718) (xy 136.801775 51.418715)
-				(xy 136.663348 51.401646) (xy 136.655557 51.397232) (xy 136.653168 51.388602) (xy 136.653475 51.387018)
-				(xy 137.388698 48.641208) (xy 137.394148 48.634104) (xy 137.403026 48.632933)
+				(xy 137.410131 48.210383) (xy 137.411302 48.213209) (xy 138.146225 50.957903) (xy 138.145054 50.966781)
+				(xy 138.137949 50.972231) (xy 138.13542 50.972618) (xy 138.114376 50.973512) (xy 138.114363 50.973513)
+				(xy 138.04441 50.985337) (xy 138.044403 50.985338) (xy 137.977365 51.007881) (xy 137.977353 51.007886)
+				(xy 137.904631 51.04524) (xy 137.904629 51.045241) (xy 137.836498 51.093212) (xy 137.836495 51.093214)
+				(xy 137.764394 51.159129) (xy 137.764386 51.159138) (xy 137.699587 51.233899) (xy 137.6379 51.322411)
+				(xy 137.586546 51.414521) (xy 137.586541 51.414533) (xy 137.519339 51.590498) (xy 137.519338 51.5905)
+				(xy 137.50147 51.712002) (xy 137.496876 51.719689) (xy 137.489895 51.722) (xy 137.310572 51.722)
+				(xy 137.302299 51.718573) (xy 137.298932 51.711482) (xy 137.291533 51.638585) (xy 137.269723 51.552861)
+				(xy 137.269722 51.552858) (xy 137.235352 51.461612) (xy 137.139204 51.287234) (xy 137.139203 51.287232)
+				(xy 137.022951 51.146338) (xy 137.022949 51.146337) (xy 137.022949 51.146336) (xy 137.022945 51.146332)
+				(xy 136.899828 51.047984) (xy 136.775405 50.990842) (xy 136.66295 50.973945) (xy 136.655278 50.969327)
+				(xy 136.653119 50.960636) (xy 136.653387 50.959349) (xy 136.653775 50.957903) (xy 137.388698 48.213208)
+				(xy 137.394148 48.206104) (xy 137.403026 48.204933)
 			)
 		)
 	)

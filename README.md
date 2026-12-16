@@ -27,8 +27,8 @@ written down and enforced.
 * **A buffered trigger front-end** — a 74LVC1G17 Schmitt buffer with a series
   resistor and pulldown, plus an optional SMA input, instead of running the
   trigger straight into the Pico.
-* **A bigger HV shield.** The 5.08 mm Phoenix terminal block is 13.80 mm tall and
-  does not fit under upstream's 1551B half-shell, which gives 5.80 mm. This board
+* **A bigger HV shield.** The 5.08 mm Phoenix terminal block stands 10 mm above the
+  board and does not fit under upstream's 1551B half-shell, which gives 5.80 mm. This board
   uses an **inverted Hammond 1551G box** with 15.05 mm of clear height.
 * **The 1 mm isolation barrier is enforced by a DRC rule** rather than by
   convention, with its reasoning and sources recorded in

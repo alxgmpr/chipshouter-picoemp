@@ -166,8 +166,10 @@ envelope, so battery leads and the USB cable share the same north-end space.
 ## The HV shield — Hammond 1551G, inverted
 
 Upstream shields the HV end with the **top half of a 1551B**. This port cannot:
-**`J4`'s Phoenix terminal block is 13.80 mm tall and a 1551B half-shell gives
-5.80 mm of clear height.** The creepage upgrade to the 5.08 mm Phoenix part and
+**`J4`'s Phoenix terminal block stands 9.97 mm above the board and a 1551B
+half-shell gives 5.80 mm of clear height.** (Phoenix's 13.5 mm height includes
+the 3.5 mm solder pins; earlier notes quoted 13.80 mm as body height, which came
+from KiCad's stock MKDS model.) The creepage upgrade to the 5.08 mm Phoenix part and
 the shield were never checked against each other upstream.
 
 The replacement is the **1551G box, inverted, lid discarded**. The larger 1551
@@ -192,7 +194,15 @@ body.
 
 **The lid is not waste.** Its holes are on the same diagonal, so the stack
 screw → lid → PCB → box bore captures an underside cover on the same two screws.
-Its 3.05 mm recess needs `J4`'s 3.50 mm pins trimmed.
+`J4`'s pins are 3.50 mm long through a 1.6 mm board, so they stand 1.9 mm below
+it — inside the lid's 3.05 mm recess, no trimming needed. The recess figure is
+from an earlier measurement of Hammond's model and has not been re-checked.
+
+**The box has two internal PCB standoffs.** Ø3.86 posts hanging from the roof to
+**11.0 mm above the board**, at (136.140, 155.272) and (112.640, 135.272). `J4`
+sits under the first with 1.03 mm to spare; nothing under the second is taller
+than 2.4 mm. The 15.05 mm clear height does not apply under them — anything
+placed there must stay below 11 mm.
 
 > **Mounting-hole trap.** The re-axed Hammond model is in KiCad's 3D-model frame,
 > where +Y runs opposite to board Y. The bores measure as model (−11.75, −19.25)
