@@ -19,6 +19,11 @@ import conftest
 from test_netlist import KC, _nets
 
 REPO = conftest.ROOT.parents[1]
+# This folder is also published on its own as a subtree split, without the
+# firmware tree these tests read. Skip there rather than fail on missing files.
+if not (REPO / 'firmware' / 'micropython').is_dir():
+    pytest.skip('firmware tree not present (standalone hardware export)',
+                allow_module_level=True)
 BRINGUP = REPO / 'firmware' / 'micropython' / 'bringup.py'
 CHARGETEST = REPO / 'firmware' / 'micropython' / 'chargetest.py'
 TRIGTEST = REPO / 'firmware' / 'micropython' / 'trigtest.py'

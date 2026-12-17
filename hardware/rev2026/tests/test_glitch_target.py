@@ -13,9 +13,16 @@ Spec: docs/superpowers/specs/2026-08-05-picoemp-injection-tips-design.md
 import importlib.util
 import sys
 
+import pytest
+
 import conftest
 
 REPO = conftest.ROOT.parents[1]
+# This folder is also published on its own as a subtree split, without the
+# firmware tree these tests read. Skip there rather than fail on missing files.
+if not (REPO / 'firmware' / 'micropython').is_dir():
+    pytest.skip('firmware tree not present (standalone hardware export)',
+                allow_module_level=True)
 TARGET = REPO / 'firmware' / 'micropython' / 'glitch_target.py'
 
 
