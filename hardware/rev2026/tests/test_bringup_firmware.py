@@ -358,7 +358,7 @@ def test_trigtest_reads_the_buffered_side(node_to_net):
         f'PIN_TRIG = GP{gpio} is not on U2.4 (the buffer output)'
     assert node_to_net[node] != node_to_net['U2.2'], \
         ('PIN_TRIG is on the same net as U2.2, the buffer input -- either the '
-         'wrong pin was chosen or R16, the DNP bypass, has been fitted')
+         'wrong pin was chosen or R15, the DNP bypass, has been fitted')
 
 
 def test_trigtest_loopback_jumper_is_the_one_documented(node_to_net):
@@ -380,7 +380,7 @@ def test_trigtest_loopback_jumper_is_the_one_documented(node_to_net):
         f'PIN_LOOP_SRC reaches {source_pins or "no header pin"}; expected exactly one'
     source_pin = source_pins.pop()
 
-    trig_net = node_to_net['R14.1']
+    trig_net = node_to_net['R16.1']
     designator = source_pin.split('.')[0]
     target = [n for n in nets[trig_net] if n.split('.')[0] == designator]
     assert target, \

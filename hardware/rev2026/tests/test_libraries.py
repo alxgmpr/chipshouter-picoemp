@@ -88,12 +88,14 @@ def _fp(root, name):
 
 
 def test_atb322524_footprint_geometry(root):
-    """TDK ATB3225: 3.2 x 2.5 mm body, 4 pads, two per side."""
+    """TDK ATB3225: 3.2 x 2.5 mm body, 4 pads, two per side. TDK's land
+    pattern (datasheet p.3) centres the pads 3.0 mm apart; Rev B lengthens
+    them 0.5 mm outward for the iron, which moves the centres to 3.5 mm."""
     fp = _fp(root, 'ATB322524')
     assert len(fp.pads) == 4, f'expected 4 pads, got {len(fp.pads)}'
     xs = sorted({round(x, 2) for _, x, _ in fp.pads})
     assert len(xs) == 2, f'pads should form two columns, got x positions {xs}'
-    assert 2.0 <= (xs[1] - xs[0]) <= 3.2, f'pad column spacing {xs[1]-xs[0]} mm out of range'
+    assert 2.0 <= (xs[1] - xs[0]) <= 3.6, f'pad column spacing {xs[1]-xs[0]} mm out of range'
 
 
 def test_lda111_footprint_has_all_six_pads(root):
@@ -177,18 +179,20 @@ def _fab_body_half_extents(root, name):
 
 
 def test_atb322524_pad_size(root):
-    """Pads must be a plausible physical size (matching the as-fabricated
-    reference's 0.55 x 1.0mm pads) and must not be wide enough to touch
-    across the 3.0mm column pitch."""
+    """Pads must cover TDK's recommended land (datasheet p.3: 1.0 x 0.55 mm,
+    inner edges 2.0 mm apart in x and 1.22 mm apart in y) and keep the
+    primary-secondary gap above the 1 mm isolation barrier.
+
+    Until Rev B the pads were 0.55 x 1.0 -- the land turned 90 degrees --
+    which left only 0.77 mm between primary and secondary."""
     pads = _pads_with_size(root, 'ATB322524')
-    for num, _, _, sx, sy in pads:
-        assert 0.3 <= sx <= 1.0, f'pad {num} width {sx}mm implausible for a 3.2x2.5mm part'
-        assert 0.6 <= sy <= 1.6, f'pad {num} height {sy}mm implausible for a 3.2x2.5mm part'
-    xs = sorted({round(x, 2) for _, x, _, _, _ in pads})
-    pitch = xs[1] - xs[0]
-    assert max(sx for _, _, _, sx, _ in pads) < pitch, (
-        'pad width reaches across the column pitch -- pads would touch/overlap'
-    )
+    for num, x, y, sx, sy in pads:
+        assert abs(x) - sx / 2 <= 1.0 + 1e-6 and abs(x) + sx / 2 >= 2.0 - 1e-6, \
+            f'pad {num} does not span the TDK land in x (1.0..2.0 mm from centre)'
+        assert abs(y) - sy / 2 <= 0.61 + 1e-6 and abs(y) + sy / 2 >= 1.16 - 1e-6, \
+            f'pad {num} does not span the TDK land in y (0.61..1.16 mm from centre)'
+    gap = min(abs(y) - sy / 2 for _, _, y, _, sy in pads) * 2
+    assert gap >= 1.0, f'primary-secondary pad gap {gap:.3f} mm is below the 1 mm barrier'
 
 
 def test_lda111_pad_size_and_gap(root):

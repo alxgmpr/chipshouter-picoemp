@@ -3,9 +3,11 @@
 Generated from `picoemp-rev2026.kicad_pcb` / `.kicad_sch` at the current
 `rev2026` HEAD, **2026-12-17**, with KiCad nightly (10.99) `kicad-cli`.
 
-These outputs use **Rev B designators** — `J3` is the trigger SMA, `J4` is the
-HV terminal block, `J5`/`J6` are the two headers. Anything labelled `P1`/`P2`/`P3`
-predates Rev B and is wrong.
+These outputs use the **2026-12-17 Rev B designators** — `J101` HV-out SMA,
+`J102` HV terminal block, `J201` power, `J202` trigger SMA, `J203`/`J204` the
+7- and 5-pin headers, `LED1`–`LED3`. Anything with `J1`–`J6`, `D7`–`D9` or
+`P1`/`P2`/`P3` predates that rename; the map is in
+[`../docs/design-notes.md`](../docs/design-notes.md).
 
 | File | What |
 |---|---|
@@ -17,20 +19,21 @@ predates Rev B and is wrong.
 
 ## ⚠️ Before ordering
 
-- **`R16` is DNP** — a 0 Ω bypass across the trigger buffer. The `DNP` column in
+- **`R15` is DNP** — a 0 Ω bypass across the trigger buffer. The `DNP` column in
   `bom.csv` flags it. Fitting it puts the unbuffered trigger node straight onto
   GP0.
 - **Review the gerbers in KiCad's Gerber Viewer, including the drill file,
   before you order.** Nobody has fabbed from *these* files yet; board #1 was
   built from an earlier, different layout.
 - **Read [`../docs/open-issues.md`](../docs/open-issues.md) first.** It lists
-  what no automated check covers. The shield fit was checked in 3D on 2026-12-17,
-  after the layout rework, and nothing overlaps.
+  what no automated check covers. The shield fit was re-checked in 3D on 2026-12-17
+  after the Rev B polish and nothing overlaps; the tightest part is `J204`
+  at 0.35 mm.
 - **Silk is an outline font (Obel Mono ExtraBold).** The gerbers carry it as
   polygons, so the fab needs nothing; KiCad needs the font installed to show
   or re-plot it correctly.
-- **362 stitching vias, 0.6/0.3 mm**, plus 14 others. No fiducials.
-- **`J5` and `J6` have no MPN.** Generic 2.54 mm headers, cut from a strip.
+- **346 stitching vias, 0.6/0.3 mm**, plus 17 others. No fiducials.
+- **`J203` and `J204` have no MPN.** Generic 2.54 mm headers, cut from a strip.
 
 ## Regenerating
 

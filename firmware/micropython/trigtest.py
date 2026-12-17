@@ -2,11 +2,11 @@
 #
 # Exercises the buffered trigger input end to end:
 #
-#   J3 SMA centre --+
-#                   +-- TRIG_IN -- R14 100R --+-- U2.2 (A)  ->  U2.4 (Y) -- GP0
-#   J6.1 header ----+                         +-- R15 10k -- GND
+#   J202 SMA centre --+
+#                     +-- TRIG_IN -- R16 100R --+-- U2.2 (A)  ->  U2.4 (Y) -- GP0
+#   J203.1 header ----+                           +-- R14 10k -- GND
 #
-# U2 is a 74LVC1G17 Schmitt buffer on +3V3 (C6 100n). R16 (0R) is the DNP
+# U2 is a 74LVC1G17 Schmitt buffer on +3V3 (C6 100n). R15 (0R) is the DNP
 # bypass across the buffer and must stay unfitted.
 #
 # Note the net names: "TRIG_BUF" is the buffer's INPUT node, not its output.
@@ -15,7 +15,7 @@
 #
 # Two phases need no instruments:
 #
-#   Loopback -- jumper J6.1 (TRIG_IN) to J6.2 (GP1). The script then drives
+#   Loopback -- jumper J203.1 (TRIG_IN) to J203.2 (GP1). The script then drives
 #   its own trigger and checks GP0 follows, so the pass/fail is self-checking.
 #   DISCONNECT anything else driving TRIG_IN first, including the SMA: GP1
 #   would be fighting it.
@@ -42,7 +42,7 @@ from machine import Pin
 import utime
 
 PIN_TRIG = 0          # GP0, U2's output -- the buffered trigger
-PIN_LOOP_SRC = 1      # GP1, on J6.2, one jumper away from TRIG_IN on J6.1
+PIN_LOOP_SRC = 1      # GP1, on J203.2, one jumper away from TRIG_IN on J203.1
 PIN_STATUS_LED = 7
 
 SETTLE_MS = 5
@@ -86,11 +86,11 @@ class EdgeCounter:
 
 
 def check_idle(trig):
-    """With nothing driving TRIG_IN, R15 must hold GP0 low and steady.
+    """With nothing driving TRIG_IN, R14 must hold GP0 low and steady.
 
-    Only a real test of R15 with the loopback jumper OFF. With it fitted,
+    Only a real test of R14 with the loopback jumper OFF. With it fitted,
     GP1 is already an output at 0 and holds the trigger down itself, so this
-    passes whether or not R15 is there.
+    passes whether or not R14 is there.
     """
     level = trig.value()
     stable = True
@@ -104,10 +104,10 @@ def check_idle(trig):
         return True
     if not stable:
         print('IDLE: FAIL -- GP0 is not settled. The buffer input is floating; '
-              'suspect R15 open or unfitted.')
+              'suspect R14 open or unfitted.')
     else:
         print('IDLE: FAIL -- GP0 sits high with nothing driving the trigger. '
-              'Suspect R15 shorted to +3V3, a solder bridge on U2, or '
+              'Suspect R14 shorted to +3V3, a solder bridge on U2, or '
               'something still connected to the SMA.')
     return False
 
@@ -115,8 +115,8 @@ def check_idle(trig):
 def check_dc(trig, src):
     """Drive the trigger high and low and confirm GP0 follows.
 
-    Returns False if GP0 never moves, which almost always means the J6.1 to
-    J6.2 jumper is missing -- there is no other way for GP1 to reach the
+    Returns False if GP0 never moves, which almost always means the J203.1 to
+    J203.2 jumper is missing -- there is no other way for GP1 to reach the
     trigger.
     """
     src.off()
@@ -131,8 +131,8 @@ def check_dc(trig, src):
 
     if low == high:
         print('DC: NO RESPONSE -- GP0 stayed at %d while GP1 was driven both '
-              'ways. Fit the jumper from J6.1 (TRIG_IN) to J6.2 (GP1) -- P1.1 '
-              'to P1.2 on rev A -- or check R14/U2.' % low)
+              'ways. Fit the jumper from J203.1 (TRIG_IN) to J203.2 (GP1) -- P1.1 '
+              'to P1.2 on rev A -- or check R16/U2.' % low)
         return False
     if (low, high, back) == (0, 1, 0):
         print('DC: PASS -- GP0 follows the trigger 0/1/0')
@@ -207,7 +207,7 @@ def watch(trig, led, counter):
     print('WATCH: %d s. The STATUS LED follows GP0. Something has to drive'
           % (WATCH_MS // 1000))
     print('       the trigger: the SMA, or a wire touched from TRIG_IN')
-    print('       (J6.1 / P1.1) to +3V3 (J5.1 / P3.2 on rev A).')
+    print('       (J203.1 / P1.1) to +3V3 (J204.1 / P3.2 on rev A).')
     counter.reset()
     last = trig.value()
     led.value(last)
@@ -235,7 +235,7 @@ def watch(trig, led, counter):
 def main():
     print('=== PicoEMP trigger front-end self-test (Phase 5) ===')
     print('HVPWM and HVPULSE are not driven by this script.')
-    print('Loopback phases need a jumper: J6.1 (TRIG_IN) <-> J6.2 (GP1),')
+    print('Loopback phases need a jumper: J203.1 (TRIG_IN) <-> J203.2 (GP1),')
     print('P1.1 <-> P1.2 on a rev A board, and nothing else connected to')
     print('TRIG_IN or the SMA.')
 

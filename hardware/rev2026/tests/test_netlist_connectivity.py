@@ -101,18 +101,18 @@ def test_igbt_pin_mapping_not_swapped(netlist_membership):
     drive signal onto the HV collector and the switched HV rail onto the
     gate driver -- exactly the failure mode Task 5's guardrail existed to
     prevent."""
-    assert _shares_net(netlist_membership, 'Q2.1', 'D7.1'), \
-        'Q2 pin 1 (Gate) must share a net with D7 pin 1 (cathode / gate drive)'
-    assert _shares_net(netlist_membership, 'Q2.2', 'J1.2'), \
-        'Q2 pin 2 (Collector) must share a net with J1 pin 2 (HV output connector, formerly J6)'
-    assert _shares_net(netlist_membership, 'Q2.3', 'D7.2'), \
-        'Q2 pin 3 (Emitter) must share a net with D7 pin 2 (anode)'
+    assert _shares_net(netlist_membership, 'Q2.1', 'D6.1'), \
+        'Q2 pin 1 (Gate) must share a net with D6 pin 1 (cathode / gate drive)'
+    assert _shares_net(netlist_membership, 'Q2.2', 'J101.2'), \
+        'Q2 pin 2 (Collector) must share a net with J101 pin 2 (HV output connector, J6 before the header consolidation)'
+    assert _shares_net(netlist_membership, 'Q2.3', 'D6.2'), \
+        'Q2 pin 3 (Emitter) must share a net with D6 pin 2 (anode)'
 
 
 def test_q3_gate_source_drain_pin_mapping(netlist_membership):
-    """Q3 is Transistor_FET:Q_NMOS_GSD: pin 1=Gate, 2=Source, 3=Drain."""
-    assert _shares_net(netlist_membership, 'Q3.1', 'D4.1'), \
-        'Q3 pin 1 (Gate) must share a net with D4 pin 1 (cathode / gate drive)'
+    """Q3 (west channel, T1) is Transistor_FET:Q_NMOS_GSD: pin 1=Gate, 2=Source, 3=Drain."""
+    assert _shares_net(netlist_membership, 'Q3.1', 'D3.1'), \
+        'Q3 pin 1 (Gate) must share a net with D3 pin 1 (cathode / gate drive)'
     assert _shares_net(netlist_membership, 'Q3.2', 'C1.1'), \
         'Q3 pin 2 (Source) must be grounded (shares GND with C1 pin 1)'
     assert _shares_net(netlist_membership, 'Q3.3', 'T1.1'), \
@@ -120,11 +120,11 @@ def test_q3_gate_source_drain_pin_mapping(netlist_membership):
 
 
 def test_q4_gate_source_drain_pin_mapping(netlist_membership):
-    """Q4 is Transistor_FET:Q_NMOS_GSD: pin 1=Gate, 2=Source, 3=Drain."""
+    """Q4 (east channel, T2) is Transistor_FET:Q_NMOS_GSD: pin 1=Gate, 2=Source, 3=Drain."""
     assert _shares_net(netlist_membership, 'Q4.1', 'D5.1'), \
         'Q4 pin 1 (Gate) must share a net with D5 pin 1 (cathode / gate drive)'
-    assert _shares_net(netlist_membership, 'Q4.2', 'C1.1'), \
-        'Q4 pin 2 (Source) must be grounded (shares GND with C1 pin 1)'
+    assert _shares_net(netlist_membership, 'Q4.2', 'C5.1'), \
+        'Q4 pin 2 (Source) must be grounded (shares GND with C5 pin 1)'
     assert _shares_net(netlist_membership, 'Q4.3', 'T2.1'), \
         'Q4 pin 3 (Drain) must share a net with T2 pin 1 (primary winding)'
 
@@ -142,21 +142,21 @@ def test_transformers_have_all_four_pins_and_correct_winding_grouping(netlist_me
             f'{ref} must expose exactly pins 1-4'
 
     # Primary (pins 1, 4): pin 1 <-> switching FET drain, pin 4 <-> reservoir cap.
-    assert _shares_net(netlist_membership, 'T1.1', 'Q3.3'), \
-        'T1 pin 1 (primary) must share a net with Q3 pin 3 (Drain)'
-    assert _shares_net(netlist_membership, 'T1.4', 'C1.2'), \
-        'T1 pin 4 (primary) must share a net with C1 pin 2 (reservoir cap)'
     assert _shares_net(netlist_membership, 'T2.1', 'Q4.3'), \
         'T2 pin 1 (primary) must share a net with Q4 pin 3 (Drain)'
     assert _shares_net(netlist_membership, 'T2.4', 'C5.2'), \
         'T2 pin 4 (primary) must share a net with C5 pin 2 (reservoir cap)'
+    assert _shares_net(netlist_membership, 'T1.1', 'Q3.3'), \
+        'T1 pin 1 (primary) must share a net with Q3 pin 3 (Drain)'
+    assert _shares_net(netlist_membership, 'T1.4', 'C1.2'), \
+        'T1 pin 4 (primary) must share a net with C1 pin 2 (reservoir cap)'
 
     # Secondary (pins 2, 3): rectifier diode anodes, not the primary side.
-    assert _shares_net(netlist_membership, 'T1.2', 'D2.2'), \
-        'T1 pin 2 (secondary) must share a net with D2 pin 2 (anode)'
-    assert _shares_net(netlist_membership, 'T1.3', 'D7.2'), \
-        'T1 pin 3 (secondary) must share a net with D7 pin 2 (anode)'
-    assert _shares_net(netlist_membership, 'T2.2', 'D7.2'), \
-        'T2 pin 2 (secondary) must share a net with D7 pin 2 (anode)'
-    assert _shares_net(netlist_membership, 'T2.3', 'R7.2'), \
-        'T2 pin 3 (secondary) must share a net with R7 pin 2'
+    assert _shares_net(netlist_membership, 'T2.2', 'D2.2'), \
+        'T2 pin 2 (secondary) must share a net with D2 pin 2 (anode)'
+    assert _shares_net(netlist_membership, 'T2.3', 'D6.2'), \
+        'T2 pin 3 (secondary) must share a net with D6 pin 2 (anode)'
+    assert _shares_net(netlist_membership, 'T1.2', 'D6.2'), \
+        'T1 pin 2 (secondary) must share a net with D6 pin 2 (anode)'
+    assert _shares_net(netlist_membership, 'T1.3', 'R7.2'), \
+        'T1 pin 3 (secondary) must share a net with R7 pin 2'

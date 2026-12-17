@@ -7,12 +7,12 @@ import kicad_parse as kp
 # 2026-07-25-picoemp-rev2026-design.md section 6.4). J4 and R16 are DNP.
 EXPECTED_REFS = {
     'C1', 'C2', 'C3', 'C5', 'C6',
-    'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9',
-    'J1', 'J2', 'J3', 'J4',
+    'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'LED1', 'LED2', 'LED3',
+    'J101', 'J102', 'J201', 'J202',
     'MH1', 'MH2', 'MH3',
-    'J5', 'J6',
+    'J203', 'J204',
     'Q1', 'Q2', 'Q3', 'Q4',
-    'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R9',
+    'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8',
     'R10', 'R11', 'R12', 'R13', 'R14', 'R15', 'R16',
     'SW1', 'SW2', 'SW3',
     'T1', 'T2',
@@ -55,7 +55,7 @@ def test_no_unresolved_value_variables(syms):
 
 
 def test_c5_has_its_value(syms):
-    c5 = next(s for s in syms if s.ref == 'C5')
+    c5 = next(s for s in syms if s.ref == 'C1')
     assert c5.value == '100n'
 
 
@@ -66,10 +66,10 @@ def test_no_altium_cruft_fields(syms):
 
 
 def test_r9_part_data_is_2k_not_75r():
-    """Upstream bug: R9 carried R4's part data throughout."""
+    """Upstream bug: R8 carried R4's part data throughout."""
     import conftest
     syms = kp.symbols(kp.parse_file(conftest.SCH))
-    r9 = next(s for s in syms if s.ref == 'R9')
+    r9 = next(s for s in syms if s.ref == 'R8')
     assert r9.value == '2k'
     assert r9.props.get('MPN') == 'RC0805FR-072KL'
     assert r9.props.get('DigiKey') == '311-2.00KCRCT-ND'
@@ -150,43 +150,43 @@ def test_mosfets_use_numeric_pin_symbol(syms):
 FOOTPRINTS = {
     # Passives, LEDs and the small-signal semis are the stock KiCad hand-solder
     # variants since 2026-12-17 (the board is assembled by hand).
-    'C1': 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder',
+    'C5': 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder',
     'C2': 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder',
     'C3': 'Capacitor_SMD:C_2220_5750Metric_Pad1.97x5.40mm_HandSolder',
-    'C5': 'Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder',
+    'C1': 'Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder',
     'C6': 'Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder',
     'D1': 'picoemp:D_SOD-123FL',
-    'D2': 'Diode_SMD:D_SMA_Handsoldering',
-    'D3': 'picoemp:D_SOD-123FL',
+    'D2': 'Diode_SMD:D_SMA',
     'D4': 'picoemp:D_SOD-123FL',
     'D5': 'picoemp:D_SOD-123FL',
+    'D3': 'picoemp:D_SOD-123FL',
     # No hand-solder SOD-323F exists in the stock library; the SOD-323 one
     # covers the SOD-323F land with longer pads.
-    'D7': 'Diode_SMD:D_SOD-323_HandSoldering',
+    'D6': 'Diode_SMD:D_SOD-323_HandSoldering',
     'Q1': 'picoemp:SOP-6_LDA111',
     # TO-252-2: gate, emitter and the tab. The cropped centre lead gets no pad;
     # the collector is the tab alone.
     'Q2': 'Package_TO_SOT_SMD:TO-252-2',
-    'Q3': 'Package_TO_SOT_SMD:SOT-23_Handsoldering',
-    'Q4': 'Package_TO_SOT_SMD:SOT-23_Handsoldering',
-    'T1': 'picoemp:ATB322524',
+    'Q4': 'picoemp:SOT-23_HandSolder_Compact',
+    'Q3': 'picoemp:SOT-23_HandSolder_Compact',
     'T2': 'picoemp:ATB322524',
+    'T1': 'picoemp:ATB322524',
     'U1': 'Module:RaspberryPi_Pico_SMD_HandSolder',
     'U2': 'Package_TO_SOT_SMD:SOT-23-5_HandSoldering',
-    'J1': 'picoemp:SMA_Linx_CONSMA020_062_G_EdgeMount',
-    'J2': 'Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal',
+    'J101': 'picoemp:SMA_Linx_CONSMA020_062_G_EdgeMount',
+    'J201': 'Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal',
     # J3 is the trigger SMA and J4 the HV terminal block. These were the
     # other way round until 2026-08-05; the PCB is authoritative and the
     # schematic was re-designated to match it.
-    'J3': 'picoemp:SMA_Linx_CONSMA020_062_G_EdgeMount',
-    'J4': 'picoemp:TerminalBlock_Phoenix_MKDSN-1,5-2-5.08_1x02_P5.08mm_Horizontal',
-    'J5': 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical',
-    'J6': 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',
+    'J202': 'picoemp:SMA_Linx_CONSMA020_062_G_EdgeMount',
+    'J102': 'picoemp:TerminalBlock_Phoenix_MKDSN-1,5-2-5.08_1x02_P5.08mm_Horizontal',
+    'J204': 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical',
+    'J203': 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',
+    'R16': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
     'R14': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
     'R15': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
-    'R16': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
-    'SW1': 'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC7xxJ',
     'SW2': 'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC7xxJ',
+    'SW1': 'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC7xxJ',
     'SW3': 'picoemp:SW_Push_ESwitch_TL3301AJ',
 }
 
@@ -221,36 +221,33 @@ def test_expected_footprint_assignments(syms):
 
 
 def test_upstream_designators_restored(syms):
-    """Upstream REV04's designator scheme, except for the headers.
+    """Upstream REV04's designator scheme, except where Rev B renumbered.
 
-    The LED and SMA designators still follow upstream so that
-    BUILD-DRAWING-REV04.PDF and the README BOM explainer apply.
-
-    The headers no longer do. They were P1/P2/P3 -- a 7-pin, a 2-pin and a
-    4-pin -- and were consolidated on 2026-08-05 into J5 (1x05) and J6
-    (1x07), carrying the same signals on twelve pins instead of thirteen.
-    This test previously asserted J5/J6 were absent, treating them as
-    leftovers from the Altium import; that assertion is now wrong and has
-    been removed rather than weakened, since there is no version of it that
-    is both true and useful.
+    The headers were P1/P2/P3 upstream and were consolidated on 2026-08-05
+    into a 1x05 and a 1x07. On 2026-12-17 (Rev B) the designators were
+    renumbered to follow the layout: LEDs took the LED prefix (LED1-3, were
+    D6/D9/D8), connectors were sectioned (1xx HV side: J101 HV-out SMA, J102
+    HV sense terminal; 2xx logic side: J201 power, J202 trigger SMA, J203
+    7-pin header, J204 5-pin header), and neighbouring parts were put into
+    reading order. The full map is in docs/design-notes.md.
     """
     refs = {s.ref for s in syms}
-    assert {'D6', 'D8', 'D9'} <= refs, 'LEDs must be D6/D8/D9, not LED1-3'
-    assert not (refs & {'LED1', 'LED2', 'LED3'}), 'LED1-3 designators still present'
-    assert {'J5', 'J6'} <= refs, 'headers must be J5/J6'
+    assert {'LED1', 'LED2', 'LED3'} <= refs, 'LEDs are LED1/LED2/LED3 since Rev B'
+    assert not (refs & {'D7', 'D8', 'D9'}), 'D7-D9 still present -- the LED re-prefix is half-applied'
+    assert {'J203', 'J204'} <= refs, 'headers must be J203/J204'
     assert not (refs & {'P1', 'P2', 'P3'}), \
         'P1/P2/P3 still present -- the header consolidation is half-applied'
-    assert {'J1', 'J2', 'J3', 'J4'} <= refs
+    assert {'J101', 'J201', 'J202', 'J102'} <= refs
 
 
 def test_sma_is_j1(syms):
-    j1 = next(s for s in syms if s.ref == 'J1')
+    j1 = next(s for s in syms if s.ref == 'J101')
     assert 'SMA' in j1.footprint
 
 
 def test_headers_are_2540um_pitch(syms):
     """All headers are 2.54 mm; the port had them at 1.00/1.27 mm."""
-    for ref in ('J5', 'J6'):
+    for ref in ('J203', 'J204'):
         s = next(x for x in syms if x.ref == ref)
         assert 'P2.54mm' in s.footprint, f'{ref} footprint {s.footprint!r} is not 2.54 mm pitch'
 
@@ -268,16 +265,16 @@ def test_all_expected_refs_present(syms):
 def test_trigger_front_end_present(syms):
     by_ref = {s.ref: s for s in syms}
     assert by_ref['U2'].value == '74LVC1G17'
-    assert by_ref['R14'].value == '100R'
-    assert by_ref['R15'].value == '10k'
+    assert by_ref['R16'].value == '100R'
+    assert by_ref['R14'].value == '10k'
     assert by_ref['C6'].value == '100n'
 
 
 def test_bypass_resistor_is_dnp(syms):
-    """R16 bypasses the buffer. Never fitted alongside U2."""
-    r16 = next(s for s in syms if s.ref == 'R16')
+    """R15 bypasses the buffer. Never fitted alongside U2."""
+    r16 = next(s for s in syms if s.ref == 'R15')
     assert r16.value == '0R'
-    assert r16.dnp, 'R16 must be DNP - fitting it with U2 causes output contention'
+    assert r16.dnp, 'R15 must be DNP - fitting it with U2 causes output contention'
 
 
 def test_trigger_sma_is_populated(syms):
@@ -292,9 +289,9 @@ def test_trigger_sma_is_populated(syms):
     compromise. Its being populated changes that trade, so if this ever flips
     back to DNP the placement reasoning should be revisited too.
     """
-    j3 = next(s for s in syms if s.ref == 'J3')
-    assert not j3.dnp, 'J3 is a fitted connector; DNP would contradict the BOM'
-    assert j3.in_bom, 'J3 must be in the BOM'
+    j3 = next(s for s in syms if s.ref == 'J202')
+    assert not j3.dnp, 'J202 is a fitted connector; DNP would contradict the BOM'
+    assert j3.in_bom, 'J202 must be in the BOM'
 
 
 def test_hv_terminal_block_is_wide_pitch(syms):
@@ -304,8 +301,8 @@ def test_hv_terminal_block_is_wide_pitch(syms):
     re-designated against the PCB and J3/J4 swapped roles -- J3 is now the
     trigger SMA. The test follows the connector, not the designator.
     """
-    j4 = next(s for s in syms if s.ref == 'J4')
-    assert j4.footprint, 'J4 has no footprint'
-    assert '2.54mm' not in j4.footprint, 'J4 must not be 2.54mm pitch'
+    j4 = next(s for s in syms if s.ref == 'J102')
+    assert j4.footprint, 'J102 has no footprint'
+    assert '2.54mm' not in j4.footprint, 'J102 must not be 2.54mm pitch'
     assert any(p in j4.footprint for p in ('5.08mm', '5.0mm', '3.96mm')), \
-        f'J4 footprint {j4.footprint!r} does not look like a wide-pitch connector'
+        f'J102 footprint {j4.footprint!r} does not look like a wide-pitch connector'

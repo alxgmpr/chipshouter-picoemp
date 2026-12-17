@@ -30,9 +30,9 @@ netclass. That class is exactly `HV_RAIL`, `HV_RTN`, `HV_RECT`, `HV_OUT`,
 
 **Two genuine upstream bugs fixed:**
 
-- **`R9` carried `R4`'s part data** — 75 Ω MPN, DigiKey PN and value on a part
+- **`R8` carried `R4`'s part data** — 75 Ω MPN, DigiKey PN and value on a part
   that is actually 2 k.
-- **`C5` had no value.** Restored to 100 n.
+- **`C1` had no value.** Restored to 100 n.
 
 **Corrections to the port itself:**
 
@@ -46,10 +46,10 @@ netclass. That class is exactly `HV_RAIL`, `HV_RTN`, `HV_RECT`, `HV_OUT`,
 
 **New in Rev-2026:**
 
-- **A buffered trigger front-end** — `U2` 74LVC1G17 Schmitt buffer, `R14` 100 R
-  series, `R15` 10 k pulldown, `C6` decoupling, `R16` 0 Ω bypass (DNP), and an
-  optional SMA input at `J3`.
-- **`J4` upgraded to a Phoenix `MKDSN 1,5/2-5,08`** — 5.08 mm pitch, for
+- **A buffered trigger front-end** — `U2` 74LVC1G17 Schmitt buffer, `R16` 100 R
+  series, `R14` 10 k pulldown, `C6` decoupling, `R15` 0 Ω bypass (DNP), and an
+  optional SMA input at `J202`.
+- **`J102` upgraded to a Phoenix `MKDSN 1,5/2-5,08`** — 5.08 mm pitch, for
   creepage across the HV calibration tap. Pin 1 (square pad, north) is
   `HV_SENSE` and pin 2 (south) is `HV_RTN`; the wire entry faces west, toward
   `SW3`. It was turned 180° on 2026-12-17 — the copper did not move, only the
@@ -87,9 +87,12 @@ The `HV` class therefore carries 0.2 mm clearance / 0.5 mm track, and
 [`picoemp-rev2026.kicad_dru`](../picoemp-rev2026.kicad_dru) scopes the barrier
 correctly as HV-to-non-HV.
 
-**Known exception:** `T1`'s own primary↔secondary pad spacing is 0.770 mm, below
-the rule. That is the ATB3225 package's geometry, not a routing choice, and
-upstream accepted it. Targeted exceptions for `T1` and `T2` are in the `.dru`.
+**`T1`/`T2` no longer need an exception.** Until Rev B the ATB322524 footprint
+had TDK's land turned 90° (pads 0.55 × 1.0), which left 0.770 mm between
+primary and secondary and needed per-part `.dru` exceptions. The footprint now
+follows TDK's land pattern (datasheet p.3: 1.0 × 0.55 mm lands) lengthened
+0.5 mm outward for the iron — pads 1.5 × 0.62 at (±1.75, ±0.91) — so the
+primary↔secondary gap is 1.20 mm and the exceptions are gone.
 
 **Exactly three parts cross the barrier** — `T1`, `T2` (transformers) and `Q1`
 (optocoupler). Nothing on `HV_RTN` touches `GND`.
@@ -123,26 +126,26 @@ things from its header:
 **The HV sense chain is** `HV_RAIL → R2 (300K) → HV_SENSE → R1 (20M) → Q1 LED →
 HV_RTN`.
 
-`SW3` and `J4` are both in parallel across `HV_SENSE ↔ HV_RTN`, i.e. across `R1`
+`SW3` and `J102` are both in parallel across `HV_SENSE ↔ HV_RTN`, i.e. across `R1`
 plus the opto LED. Pressing `SW3` shunts the LED — dropping `CHARGED` — and
 discharges C3 through R2, with τ = 141 ms and a peak of 833 µA.
 
-**`T1` and `T2` are two mirrored channels off one shared feed diode `D3`**, laid
-out symmetrically about x = 124.4. The asymmetries are intentional: `T1` charges
-C3 and needs bulk (`C1 ∥ C2` = 9.4 µF behind `R4` 75 R); `T2` only delivers gate
-charge (`C5` 100 n behind `R3` 10 R).
+**`T1` and `T2` are two mirrored channels off one shared feed diode `D4`**, laid
+out symmetrically about x = 124.4. The asymmetries are intentional: `T2` charges
+C3 and needs bulk (`C5 ∥ C2` = 9.4 µF behind `R4` 75 R); `T1` only delivers gate
+charge (`C1` 100 n behind `R3` 10 R).
 
 **Everything runs off `+3V3` from the Pico's own regulator** (`U1.36`). `VBUS`
 has exactly two nodes — `D1` and `U1.40` — and `VSYS` (`U1.39`) is unconnected.
 
-**Input protection is one diode.** External power enters at `J2` (JST XH, pin 1
+**Input protection is one diode.** External power enters at `J201` (JST XH, pin 1
 `VEXT_IN`, pin 2 `GND`) through `D1`, a series blocking SM4005PL-TP
 (600 V / 1 A, anode to `VEXT_IN`). It gives full reverse-polarity blocking and
-stops USB 5 V backfeeding out of `J2`. There is **no fuse, no TVS and no
+stops USB 5 V backfeeding out of `J201`. There is **no fuse, no TVS and no
 overvoltage limit**, and because injection is on VBUS rather than VSYS, whatever
-is on `J2` is presented directly to the USB connector's VBUS pin.
+is on `J201` is presented directly to the USB connector's VBUS pin.
 
-`R16` is the only DNP part. Everything else is populated.
+`R15` is the only DNP part. Everything else is populated.
 
 ---
 
@@ -155,14 +158,14 @@ that is not one rectangle:
   enclosure fit, edge clearance — registers to the body edge at y = 170.272, not
   to the overall extent.
 - **SMA tab**, south: projects 5.000 mm below the body, 15.780 mm wide at the tip
-  (x 116.500 … 132.280), tapering to 15.240 at the shoulder. Carries `J1`, the
+  (x 116.500 … 132.280), tapering to 15.240 at the shoulder. Carries `J101`, the
   HV output.
 - **USB access notch**, north: 12.000 mm wide × 13.928 mm deep
   (x 118.390 … 130.390, y 45.272 … 59.200), open to the north edge and centred on
   x = 124.390. It clears the Pico's USB connector — `U1`'s courtyard starts at
   y = 58.897, 0.3 mm south of the notch floor.
 
-`J2`'s courtyard (x 124.245 … 136.755) reaches 6.1 mm across the notch void. The
+`J201`'s courtyard (x 124.245 … 136.755) reaches 6.1 mm across the notch void. The
 connector body is east of the notch wall; what overhangs is the wire-exit
 envelope, so battery leads and the USB cable share the same north-end space.
 
@@ -171,7 +174,7 @@ envelope, so battery leads and the USB cable share the same north-end space.
 ## The HV shield — Hammond 1551G, inverted
 
 Upstream shields the HV end with the **top half of a 1551B**. This port cannot:
-**`J4`'s Phoenix terminal block stands 9.97 mm above the board and a 1551B
+**`J102`'s Phoenix terminal block stands 9.97 mm above the board and a 1551B
 half-shell gives 5.80 mm of clear height.** (Phoenix's 13.5 mm height includes
 the 3.5 mm solder pins; earlier notes quoted 13.80 mm as body height, which came
 from KiCad's stock MKDS model.) The creepage upgrade to the 5.08 mm Phoenix part and
@@ -199,12 +202,12 @@ body.
 
 **The lid is not waste.** Its holes are on the same diagonal, so the stack
 screw → lid → PCB → box bore captures an underside cover on the same two screws.
-`J4`'s pins are 3.50 mm long through a 1.6 mm board, so they stand 1.9 mm below
+`J102`'s pins are 3.50 mm long through a 1.6 mm board, so they stand 1.9 mm below
 it — inside the lid's 3.05 mm recess, no trimming needed. The recess figure is
 from an earlier measurement of Hammond's model and has not been re-checked.
 
 **The box has two internal PCB standoffs.** Ø3.86 posts hanging from the roof to
-**11.0 mm above the board**, at (136.140, 155.272) and (112.640, 135.272). `J4`
+**11.0 mm above the board**, at (136.140, 155.272) and (112.640, 135.272). `J102`
 sits under the first with 1.03 mm to spare; nothing under the second is taller
 than 2.4 mm. The 15.05 mm clear height does not apply under them — anything
 placed there must stay below 11 mm.
@@ -222,11 +225,51 @@ placed there must stay below 11 mm.
 
 Silk carries a full witness outline: a rounded rectangle from (107.14, 120.522)
 to (141.64, 170.022) with 2.75 mm corners, plus a deliberate gap in the south
-edge between x = 118.2 and x = 130.6 where `J1` passes through the wall.
+edge between x = 118.2 and x = 130.6 where `J101` passes through the wall.
 
 Hammond's 3D models are gitignored — they are not under this project's licence.
 [`tools/fetch_hammond_shield_model.py`](../tools/fetch_hammond_shield_model.py)
 re-downloads and re-axes both.
+
+---
+
+## Rev B polish, 2026-12-17
+
+Layout and naming pass on top of the rework below. Netlist unchanged except
+`J102`'s pin order.
+
+**Designators were renumbered by board position** (west→east, north→south),
+LEDs took the `LED` prefix, and connectors were sectioned by side: `J1xx` HV,
+`J2xx` logic. `Q1`/`Q2`, `U1`/`U2`, `SW3` and everything not listed kept their
+names. Notes dated before 2026-12-17, and `bringup.md`, use the old names.
+
+| Old | New | | Old | New | | Old | New |
+|---|---|---|---|---|---|---|---|
+| `J1` | `J101` HV out SMA | | `Q3` | `Q4` | | `R5` | `R10` |
+| `J4` | `J102` HV sense block | | `Q4` | `Q3` | | `R10` | `R5` |
+| `J2` | `J201` power in | | `T1` | `T2` | | `R9` | `R8` |
+| `J3` | `J202` trigger SMA | | `T2` | `T1` | | `R12` | `R13` |
+| `J6` | `J203` 1x07 header | | `C1` | `C5` | | `R13` | `R12` |
+| `J5` | `J204` 1x05 header | | `C5` | `C1` | | `R14` | `R16` |
+| `D3` | `D4` | | `D6` | `LED1` | | `R15` | `R14` |
+| `D4` | `D5` | | `D9` | `LED2` | | `R16` | `R15` |
+| `D5` | `D3` | | `D8` | `LED3` | | `SW1` | `SW2` (ARM) |
+| `D7` | `D6` | | | | | `SW2` | `SW1` (PULSE) |
+
+**`J102` turned so its wire entry faces east**, away from `SW3`. The symbol
+is now pin 1 = `HV_RTN`, pin 2 = `HV_SENSE`; the copper did not move. The
+body is still under the shield standoff at (136.14, 155.27) with 1.03 mm to
+spare, and the entry face is 2.1 mm from the shield's inner wall — wire it
+with the shield off.
+
+**Footprints for the iron.** `Q3`/`Q4` use `picoemp:SOT-23_HandSolder_Compact`
+(pads 1.5 × 0.7, shorter than stock `SOT-23_Handsoldering`). `D2` is stock
+`D_SMA` instead of `D_SMA_Handsoldering`. `T1`/`T2` follow TDK's land (see
+the isolation section). `Q1`, the SMA pads and the header pin-1 pads are
+rounded rectangles.
+
+**`J204` has a pin legend** on the top silk: `3V3`, `CHG` (`CHARGED` out),
+`PLS` (`HVPULSE` in), `PWM` (`HVPWM` in), `GND`.
 
 ---
 
@@ -235,8 +278,8 @@ re-downloads and re-axes both.
 Same circuit, same netlist apart from the three fiducials. What moved and why:
 
 **Stock hand-solder footprints.** Every 0603/0805/2010/2512/2220 passive, the
-0603 LEDs, `D2`, `D7`, `Q3`/`Q4`, `U2` and the Pico are now KiCad's own
-`…_HandSolder` / `…_Handsoldering` variants. `D7` uses `D_SOD-323_HandSoldering`
+0603 LEDs, `D6`, `U2` and the Pico are now KiCad's own
+`…_HandSolder` / `…_Handsoldering` variants. `D6` uses `D_SOD-323_HandSoldering`
 because the stock library has no hand-solder SOD-323F; its pads cover the
 SOD-323F land and extend past it. `U1` is `RaspberryPi_Pico_SMD_HandSolder`,
 which has no pads for the Pico's underside test points and adds four NPTH
@@ -245,20 +288,24 @@ those holes and the board notch. What stays project-local: `D_SOD-123FL`
 (`D1`, `D3`–`D5`), `SOP-6_LDA111`, `ATB322524`, the TL3301 switch, the Linx
 SMA and the Phoenix block.
 
-**`Q2` is `TO-252-2`, turned 180°** — tab south, feeding `J1`'s west shell pad
+**`Q2` is `TO-252-2`, turned 180°** — tab south, feeding `J101`'s west shell pad
 directly (2.5 mm of 1.0 mm track), legs north. The emitter reaches `C3`'s
 `HV_RTN` pad along y = 160.2, under the body, 0.86 mm from the tab. `Q2` sits
 at x = 119.190 because its body has to clear the MH2 screw boss.
 
-**`C3` is 1.27 mm off `J1`'s centre pin** (was 2.51). It cannot be on the axis:
+**`C3` is 1.27 mm off `J101`'s centre pin** (was 2.51). It cannot be on the axis:
 its `HV_RTN` pad has to stay 0.8 mm from `Q2`'s `HV_OUT` tab, and `Q2` cannot
 go further west.
 
-**Symmetry about x = 124.390.** `D5`/`D4` at ±6.35, `D3` on the axis with `R6`
-between `D5` and `D3`, all at y = 123.8. `Q4`/`Q3` at ±9.71, y = 130.6. `R10`
-and `R5` stand vertical at ±9.21. `Q1` is on the axis (124.400 — it shares
-`J5`'s 2.54 mm grid, 0.010 off), and `R1` is on `Q1` pin 1's x.
-`CHARGED` runs under `D3` between its pads on the way to `Q1` pin 5.
+**Symmetry about x = 124.390.** `D3`/`D5` at ±6.35 and `D4` on the axis, all at
+y = 123.8. `Q3`/`Q4` at ±10.25, y = 130.6, rotated 180° from each other so
+each drain faces its own transformer (`T1` west, `T2` east). `R5` and `R10`
+stand vertical at ±9.21. `R6`, the `CHARGED` pull-up, stands vertical at
+(119.1, 127.0) inside the shield beside `R5`; Rev A had it at the rim.
+The `PULSE` (`SW1`, x 108.7) and `ARM` (`SW2`, x 140.08) buttons share one
+axis at y = 100.527, either side of the Pico. `Q1` is on the axis (124.400 — it shares
+`J204`'s 2.54 mm grid, 0.010 off), and `R1` is on `Q1` pin 1's x.
+`CHARGED` runs under `D4` between its pads on the way to `Q1` pin 5.
 
 **GND is a pour, not tracks.** The `MCU GND Pour` zone now extends south over
 the driver stage: to y = 136.7 either side of `Q1`, and to y = 128.3 (the
@@ -269,7 +316,7 @@ only through a neck (`U2` pin 3, and four in the driver stage).
 
 **Stitching is a KiCad Via Stitching generator** — one `via_stitch` group on
 GND, Poisson layout, 1.5 mm pitch, 0.6/0.3 vias, outline (104.69, 45.57) to
-(144.09, 128.0). `kicad-cli` cannot rebuild generators, so the 362 member
+(144.09, 128.0). `kicad-cli` cannot rebuild generators, so the 346 member
 vias were placed by `tools/layout/stitch_gen.py` (Poisson-disc, kept only
 where a via is wholly inside the fill on both layers, off pads, off the
 Pico's underside test points and off silk). "Rebuild generators" in the board
@@ -281,11 +328,11 @@ rounded by `tools/layout/fillet_loop.py`. T-junctions and corners inside pads
 are left as they are.
 
 **Trigger buffer cluster** (`U2`, `C6`, `R14`–`R16`) is re-laid on a grid:
-`U2` pin 4, `R16`, `R14` and `J6` pin 1 share x = 111.0. `+3V3` reaches `U2`
+`U2` pin 4, `R15`, `R16` and `J203` pin 1 share x = 111.0. `+3V3` reaches `U2`
 from a via at (117.4, 61.3).
 
-**LED rows** are at y = 83.7 (`D6`/`R11` west, `D9`/`R13` east, mirrored) and
-y = 89.2 (`D8`/`R12`), each with its designators above and its label below.
+**LED rows** are at y = 83.7 (`LED1`/`R11` west, `LED2`/`R12` east, mirrored) and
+y = 89.2 (`LED3`/`R13`), each with its designators above and its label below.
 
 **Fiducials `FID1`–`FID3` are gone** from schematic and board — the board is
 hand-assembled.
@@ -322,11 +369,11 @@ you take from it before believing it (`kicad-cli fp export svg`).
 **`T1`/`T2` pin-1 dot must match `BUILD-DRAWING-REV04.PDF`.** Upstream reversed
 this on the original prototype and got a wrong-polarity spike.
 
-**Keep the trigger path short** — `J6.1 → R14 → U2 → GP0` — and away from the HV
+**Keep the trigger path short** — `J203.1 → R16 → U2 → GP0` — and away from the HV
 section.
 
 **Beware "Update Footprints from Library."** It wiped DNP attributes on this
-project once (commit `3b90f5e`). Afterwards, check that `R16` is still DNP and
+project once (commit `3b90f5e`). Afterwards, check that `R15` is still DNP and
 that `Q1` still has six pads.
 
 **Beware "Annotate Schematic" with reset.** It renumbers sequentially and

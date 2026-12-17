@@ -8072,7 +8072,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0056a1da-8e2b-45a8-852b-af0fa375c550")
-		(property "Reference" "R12"
+		(property "Reference" "R13"
 			(at 83.82 127 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8181,7 +8181,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R12")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -8278,7 +8278,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0727d572-9cdb-4e26-823e-c91329412167")
-		(property "Reference" "R13"
+		(property "Reference" "R12"
 			(at 223.52 109.22 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8387,7 +8387,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R13")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -8405,7 +8405,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0cbae324-6d03-480d-827e-86ebbeedd03d")
-		(property "Reference" "J6"
+		(property "Reference" "J203"
 			(at 66.675 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8494,7 +8494,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "J6")
+					(reference "J203")
 					(unit 1)
 				)
 			)
@@ -8636,7 +8636,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "13f4be4e-fa86-4441-8b1c-1518bf47877a")
-		(property "Reference" "C5"
+		(property "Reference" "C1"
 			(at 281.94 355.5935 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8746,7 +8746,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "C5")
+					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -8956,7 +8956,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1c5258ca-f1ad-45d9-895c-c0922111eb9a")
-		(property "Reference" "R14"
+		(property "Reference" "R16"
 			(at 322.58 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9062,7 +9062,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R14")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -9080,7 +9080,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "224d44c3-11cb-47a9-9cc7-ade35bc81242")
-		(property "Reference" "D3"
+		(property "Reference" "D4"
 			(at 190.5 303.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9176,7 +9176,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D3")
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -9195,7 +9195,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2a5fede7-1dcc-436c-8625-8e6683ff5a6f")
-		(property "Reference" "SW2"
+		(property "Reference" "SW1"
 			(at 83.82 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9290,7 +9290,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "SW2")
+					(reference "SW1")
 					(unit 1)
 				)
 			)
@@ -9387,7 +9387,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2cfaafd4-e4bb-45bd-9d22-ab2df9f2132d")
-		(property "Reference" "D4"
+		(property "Reference" "D5"
 			(at 231.14 288.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9483,7 +9483,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D4")
+					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -9738,7 +9738,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3d27e9fd-7e7f-4c7e-9fa2-62b63394a8ea")
-		(property "Reference" "SW1"
+		(property "Reference" "SW2"
 			(at 238.76 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9833,7 +9833,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "SW1")
+					(reference "SW2")
 					(unit 1)
 				)
 			)
@@ -9851,7 +9851,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "410b9a39-8785-4cc1-afe7-532d3cec0312")
-		(property "Reference" "D5"
+		(property "Reference" "D3"
 			(at 226.06 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9947,7 +9947,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D5")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -9965,7 +9965,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "43128f49-0fac-4a9f-8a55-951709475b05")
-		(property "Reference" "C1"
+		(property "Reference" "C5"
 			(at 276.86 295.9035 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10074,7 +10074,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "C1")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -10092,7 +10092,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "439a0674-2333-4876-980f-5547c7e364fc")
-		(property "Reference" "D9"
+		(property "Reference" "LED2"
 			(at 235.2675 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10210,7 +10210,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D9")
+					(reference "LED2")
 					(unit 1)
 				)
 			)
@@ -10248,7 +10248,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SMA_Handsoldering"
+		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 322.58 282.448 90)
 			(hide yes)
 			(show_name no)
@@ -10707,7 +10707,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5862d29a-30bb-498e-8d80-f43f590a7a88")
-		(property "Reference" "Q3"
+		(property "Reference" "Q4"
 			(at 265.43 290.8299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10729,7 +10729,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+		(property "Footprint" "picoemp:SOT-23_HandSolder_Compact"
 			(at 259.08 292.1 0)
 			(hide yes)
 			(show_name no)
@@ -10807,7 +10807,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "Q3")
+					(reference "Q4")
 					(unit 1)
 				)
 			)
@@ -11344,7 +11344,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6d5bbe2a-618b-467b-ac08-40d84a3934ce")
-		(property "Reference" "R15"
+		(property "Reference" "R14"
 			(at 358.14 87.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11452,7 +11452,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R15")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -11706,7 +11706,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "83421708-7a3b-4e16-8b22-1c81dbf5ea6c")
-		(property "Reference" "D8"
+		(property "Reference" "LED3"
 			(at 64.4525 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11824,7 +11824,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D8")
+					(reference "LED3")
 					(unit 1)
 				)
 			)
@@ -11970,7 +11970,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a90005b-5f5e-42ed-aac5-53cfe359bfca")
-		(property "Reference" "T2"
+		(property "Reference" "T1"
 			(at 314.198 328.422 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12074,7 +12074,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "T2")
+					(reference "T1")
 					(unit 1)
 				)
 			)
@@ -12092,7 +12092,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ba3d400-120d-4185-a456-c81d920b000b")
-		(property "Reference" "D6"
+		(property "Reference" "LED1"
 			(at 64.4525 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12210,7 +12210,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D6")
+					(reference "LED1")
 					(unit 1)
 				)
 			)
@@ -12227,7 +12227,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9dca9689-8cb3-445f-bf54-69a637daa04f")
-		(property "Reference" "T1"
+		(property "Reference" "T2"
 			(at 300.482 269.494 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12331,7 +12331,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "T1")
+					(reference "T2")
 					(unit 1)
 				)
 			)
@@ -12349,7 +12349,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9dd56548-b35f-4d31-90a7-d010bed15540")
-		(property "Reference" "D7"
+		(property "Reference" "D6"
 			(at 368.3 339.0899 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12447,7 +12447,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "D7")
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -12465,7 +12465,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9e940324-09f9-4d37-8f45-261d5c817f37")
-		(property "Reference" "Q4"
+		(property "Reference" "Q3"
 			(at 265.43 354.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12487,7 +12487,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+		(property "Footprint" "picoemp:SOT-23_HandSolder_Compact"
 			(at 259.08 355.6 0)
 			(hide yes)
 			(show_name no)
@@ -12565,7 +12565,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "Q4")
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -12797,7 +12797,7 @@
 		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "a8f270c0-0c46-44c2-9c24-4728b4d2f753")
-		(property "Reference" "R16"
+		(property "Reference" "R15"
 			(at 340.36 76.1999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12905,7 +12905,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R16")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -13002,7 +13002,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b5dc0e9a-592b-4e37-8c21-45cd086226a1")
-		(property "Reference" "J3"
+		(property "Reference" "J202"
 			(at 316.23 92.9639 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13099,7 +13099,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "J3")
+					(reference "J202")
 					(unit 1)
 				)
 			)
@@ -13246,7 +13246,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b982650d-f7ca-4767-864f-7befcb9b00f9")
-		(property "Reference" "R10"
+		(property "Reference" "R5"
 			(at 246.38 361.9499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13357,7 +13357,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R10")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -13912,7 +13912,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d346b1b1-2799-46e8-a81b-a793e5d3f450")
-		(property "Reference" "J2"
+		(property "Reference" "J201"
 			(at 146.05 38.7349 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14024,7 +14024,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "J2")
+					(reference "J201")
 					(unit 1)
 				)
 			)
@@ -14120,7 +14120,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "de2200b7-1f52-404d-bc19-2215b7bdbc8a")
-		(property "Reference" "J1"
+		(property "Reference" "J101"
 			(at 420.624 270.51 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14215,7 +14215,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "J1")
+					(reference "J101")
 					(unit 1)
 				)
 			)
@@ -14223,8 +14223,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x02_Pin")
-		(at 386.08 215.9 0)
-		(mirror y)
+		(at 386.08 218.44 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14234,7 +14233,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e8267d87-8aee-4058-8dbd-b4738c582f3b")
-		(property "Reference" "J4"
+		(property "Reference" "J102"
 			(at 387.35 215.8999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14342,7 +14341,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "J4")
+					(reference "J102")
 					(unit 1)
 				)
 			)
@@ -14682,7 +14681,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ece07ad6-0b7f-40b5-adb9-08fdb8e56823")
-		(property "Reference" "R5"
+		(property "Reference" "R10"
 			(at 243.84 298.4499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14793,7 +14792,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R5")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -14811,7 +14810,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f2cf9766-1f90-48ed-a02e-533f73f97b8b")
-		(property "Reference" "R9"
+		(property "Reference" "R8"
 			(at 332.74 339.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14922,7 +14921,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "R9")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -15436,7 +15435,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fcd1cf48-280c-4314-8f21-6c97182fd6f9")
-		(property "Reference" "J5"
+		(property "Reference" "J204"
 			(at 208.28 82.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15521,7 +15520,7 @@
 		(instances
 			(project "picoemp-rev2026"
 				(path "/2587a454-e9b8-4dd2-940e-91a5ec62d2c9"
-					(reference "J5")
+					(reference "J204")
 					(unit 1)
 				)
 			)

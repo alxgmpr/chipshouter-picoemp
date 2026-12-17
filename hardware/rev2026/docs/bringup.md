@@ -8,6 +8,11 @@ Equipment: DMM; bench PSU with current limit. No scope, no HV probe.
 See also [design-notes.md](design-notes.md) for why the board is built this way,
 and [open-issues.md](open-issues.md) for what remains unverified.
 
+> **Designators here are Rev A's.** Rev B (2026-12-17) renumbered them by
+> board position — e.g. `J1`→`J101`, `J3`→`J202`, `J4`→`J102`, `J5`/`J6`→`J204`/`J203`,
+> `D6`/`D9`/`D8`→`LED1`/`LED2`/`LED3`, `R14`/`R15`/`R16`→`R16`/`R14`/`R15`.
+> The full map is in [design-notes.md](design-notes.md#rev-b-polish-2026-12-17).
+
 ---
 
 ## ⚠️ Designators below are board #1's, and rev B moved several

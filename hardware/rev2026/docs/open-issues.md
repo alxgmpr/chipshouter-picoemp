@@ -11,37 +11,40 @@ Last reviewed 2026-12-17.
 
 ## Layout
 
-**Shield fit, measured in 3D on 2026-12-17** (after the layout rework). The
+**Shield fit, measured in 3D on 2026-12-17** (after the Rev B polish). The
 board was exported to STEP, Hammond's 1551G model placed on it, and every part
 checked for overlapping volume against the box and against every other part.
 **Nothing overlaps.** Smallest gaps to the box:
 
 | Part | Gap | |
 |---|---|---|
-| `J5` | 0.35 mm | outside the north wall |
-| `J1` | 0.50 mm | the SMA pass-through in the south wall |
-| `R6` | 0.71 mm | |
+| `J204` | 0.35 mm | outside the north wall |
+| `J101` | 0.50 mm | the SMA pass-through in the south wall |
 | `D3` / `D4` / `D5` | 0.72 mm | |
 | `Q2` | 0.84 mm | to the south wall. In plan its body is 0.52 mm from the MH2 screw boss; the 3D gap there is larger |
 | `C3` | 0.90 mm | |
-| `J4` | 1.03 mm | under an internal standoff — see design-notes.md |
-| `Q3` | 1.08 mm | to the MH1 screw boss |
-| `R5` | 1.55 mm | under the MH1 boss; 0.45 mm tall |
+| `Q4` | 0.97 mm | to the MH1 screw boss (1.08 before Rev B moved it 0.54 mm east) |
+| `J102` | 1.03 mm | under an internal standoff — see design-notes.md |
+| `R10` | 1.55 mm | under the MH1 boss; 0.45 mm tall |
 
-The pads of `R6` (north) and `C3` (south) end 0.14 mm and 0.25 mm inside the
-rim's inner face. The parts clear; a heavy solder fillet on those two pad ends
-is the thing to keep small.
+The pads of `C3` end 0.25 mm inside the rim's inner face. The part clears; a
+heavy solder fillet on that pad end is the thing to keep small.
+
+**Re-measured after the Rev B polish**, same method, on the same day. The
+unchanged rows reproduce to the hundredth. `R6` (0.71 mm before) moved inside
+the shield and is now 3.9 mm from the box; `J102` turned in place and keeps
+its 1.03 mm under the standoff.
 
 The same check reports `SW3`'s STEP model sitting 6.2 mm³ into the board. That
 is the model's own seating offset; `SW3`'s footprint was not changed.
 
-**`MH1` and `R5` are fine.** The #4 screws enter from the underside, so the head
-is never near `R5`. `R5` is 1.55 mm from the box and 0.70 mm from the screw
+**`MH1` and `R10` are fine.** The #4 screws enter from the underside, so the head
+is never near `R10`. `R10` is 1.55 mm from the box and 0.70 mm from the screw
 shank (it moved beside the hole on 2026-12-17). The Ø3.2 holes are a clearance
 fit for a #4 screw (2.85 mm); the `M3` in the footprint name is only a name.
 
 **The lid is not modelled.** Hammond's lid STEP was not available, so the
-underside cover's inner recess is unverified. `J4`'s pins stand 1.9 mm below the
+underside cover's inner recess is unverified. `J102`'s pins stand 1.9 mm below the
 board and are the only thing under it.
 
 **The outline's north-east corner is off-square.** The north edge runs from
@@ -59,23 +62,23 @@ TL3301's *internal* dielectric strength across open contacts, which is a part
 spec. There is no TL3301 datasheet in this repo, only a STEP model, so this is
 **unverified**. Inherited from upstream REV04, not introduced by this port.
 
-**`J5` / `J6` have no MPN.** Generic 2.54 mm headers, normally bought as a strip
+**`J204` / `J203` have no MPN.** Generic 2.54 mm headers, normally bought as a strip
 and cut. A BOM export needs a distributor line for them.
 
-**`D7`'s footprint is the nearest stock hand-solder one, not an exact match.**
+**`D6`'s footprint is the nearest stock hand-solder one, not an exact match.**
 `D_SOD-323_HandSoldering` — the stock library has no hand-solder SOD-323F. Its
 pads cover the SOD-323F land and extend past it; chosen from the two land
 patterns, not from the MM3Z18VB datasheet.
 
 **The stitching vias were not placed by KiCad.** The Via Stitching generator
-group is real, but `kicad-cli` cannot populate one, so its 362 members were
+group is real, but `kicad-cli` cannot populate one, so its 346 members were
 placed by script. "Rebuild generators" in the board editor replaces them with
 KiCad's own Poisson pattern — re-check DRC and silk afterwards.
 
-**Refs for `D3`/`D4`/`D5`/`R6` sit at the shield rim.** There is no closer free
+**Refs for `D3`/`D4`/`D5` sit at the shield rim.** There is no closer free
 spot; the rim rests on part of that text.
 
-**`J4` has no creepage slot.** The plan called for a routed slot between its two
+**`J102` has no creepage slot.** The plan called for a routed slot between its two
 HV pads. Not done — the 5.08 mm Phoenix MKDSN part gives 2.480 mm pad-to-pad,
 which is the documented fallback ("wider pad separation"). Adequate at 246 V.
 Its schematic `BOM Comments` field may still say "Milled slot between pads",
@@ -96,9 +99,19 @@ bring-up. Suggested parts: Würth `744710603` inductor plus a `CONSMA013.062`
 edge-mount SMA male — see [`hardware/injection_tips/`](../../injection_tips/).
 
 **The trigger front-end is only half tested.** §5.3 passes on board #1: the
-buffered path from the header through `R14` and `U2` to GP0 carries DC, slow
+buffered path from the header through `R16` and `U2` to GP0 carries DC, slow
 edges and short pulses. Everything entering through the **SMA** is untested, as
 are the DC levels (§5.1) and the Schmitt trip points (§5.2).
+
+**1.8 V triggers are marginal.** `U2` runs from 3V3, and its rising threshold
+scales with its supply. Nexperia Table 8 gives VT+ 1.29 / 1.5 / 1.71 V
+(min / typ / max) at VCC = 3.0 V; interpolating toward 4.5 V puts the 3.3 V
+maximum near 1.84 V and typical near 1.6 V. A full-swing 1.8 V edge clears the
+typical value but not the guaranteed maximum, and a loaded 1.8 V output
+(VOH ≈ VCC − 0.45 V) can fall below even the minimum. 3.3 V and 5 V triggers
+are unaffected. Fitting `R15` in place of `U2` does not help: the RP2040's VIH
+is 2.0 V at 3.3 V IOVDD. §5.2 on board #1 will show where its trip point
+actually sits.
 
 **No shipped firmware reads GP0.** `cspico_simple.py`, `bringup.py` and
 `chargetest.py` all ignore it, so the trigger does nothing on a board running

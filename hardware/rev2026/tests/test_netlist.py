@@ -106,29 +106,29 @@ def test_trigger_front_end_connectivity(tmp_path):
     # U2 is grounded. R5.1 is a pre-existing, unrelated component already
     # known to sit on the board GND net -- used as a stable anchor rather
     # than one of this task's own new parts.
-    assert same_net('U2.3', 'R5.1'), \
+    assert same_net('U2.3', 'R10.1'), \
         'U2 GND (pin 3) is not on the board ground net -- buffer would float'
     # U2's input reads the R14/R15 divider node.
-    assert same_net('U2.2', 'R14.2'), \
-        'U2 A (pin 2, input) is not on the same net as R14.2'
-    assert same_net('U2.2', 'R15.1'), \
-        'U2 A (pin 2, input) is not on the same net as R15.1'
+    assert same_net('U2.2', 'R16.2'), \
+        'U2 A (pin 2, input) is not on the same net as R16.2'
+    assert same_net('U2.2', 'R14.1'), \
+        'U2 A (pin 2, input) is not on the same net as R14.1'
     # U2's output drives GP0.
     assert same_net('U2.4', 'U1.1'), \
         'U2 Y (pin 4, output) is not on the same net as U1.1 (GP0) -- buffer output is not driving GPIO0'
     # The raw trigger input (header pin + optional DNP SMA) feeds R14.
-    assert same_net('J6.1', 'J3.1'), \
-        'J6.1 and J3.1 (parallel trigger inputs) are not on the same net'
-    assert same_net('J6.1', 'R14.1'), \
-        'J6.1 is not on the same net as R14.1 (series input resistor)'
+    assert same_net('J203.1', 'J202.1'), \
+        'J203.1 and J202.1 (parallel trigger inputs) are not on the same net'
+    assert same_net('J203.1', 'R16.1'), \
+        'J203.1 is not on the same net as R16.1 (series input resistor)'
 
     # THE regression this test exists to catch: J6.1 must NOT be directly
     # wired to GP0 any more. A direct reconnect would bypass the Schmitt
     # buffer and series/pulldown protection entirely and put the raw,
     # unbuffered trigger signal straight on the Pico's GPIO -- silently,
     # since nothing else in this suite checks for it.
-    assert not same_net('J6.1', 'U1.1'), \
-        'J6.1 and U1.1 (GP0) are on the same net -- the direct trigger-to-GPIO ' \
+    assert not same_net('J203.1', 'U1.1'), \
+        'J203.1 and U1.1 (GP0) are on the same net -- the direct trigger-to-GPIO ' \
         'path has been reconnected, bypassing the buffer'
 
 

@@ -69,7 +69,7 @@ def main():
     led_walk()
 
     # Both buttons pull their net down to GND, so pressed reads low against
-    # a pullup. SW1 used to pull ARM_SW up to +3V3 instead; that asymmetry
+    # a pullup. SW2 used to pull ARM_SW up to +3V3 instead; that asymmetry
     # was inherited from upstream's milled single-layer prototype and was
     # dropped when the arm switch moved to GND.
     arm = Pin(PIN_ARM_SW, Pin.IN, Pin.PULL_UP)

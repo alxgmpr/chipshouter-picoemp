@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "TDK ATB322524-0110-T000 HV step-up transformer, 1:10.2, 3.2x2.5x2.4mm max. Pins 1/4 = primary, pins 2/3 = secondary (verified from netlist on the original board). https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/644/ATB322515-(15,24)_DS.pdf")
+	(descr "TDK ATB322524-0110-T000 HV step-up transformer, 1:10.2, 3.2x2.5x2.4mm max. Land: TDK recommended pattern (datasheet p.3, 1.0 x 0.55 pads) lengthened 0.5 mm outward for hand soldering; primary-secondary pad gap 1.2 mm. Pins 1/4 = primary, pins 2/3 = secondary (verified from netlist on the original board). https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/644/ATB322515-(15,24)_DS.pdf")
 	(tags "transformer ATB3225 ATB322524")
 	(property "Reference" "REF**"
 		(at 0 -1.9 0)
@@ -56,8 +56,8 @@
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -1.15 -1.25)
-		(end 1.15 -1.25)
+		(start -0.7 -1.25)
+		(end 0.7 -1.25)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -66,8 +66,8 @@
 		(uuid "458e17b3-cc3e-406c-b561-3097b7ed6a43")
 	)
 	(fp_line
-		(start -1.15 1.25)
-		(end 1.15 1.25)
+		(start -0.7 1.25)
+		(end 0.7 1.25)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -87,8 +87,8 @@
 		(uuid "4c7f3ca5-c2c8-4dca-8c81-343285c29c81")
 	)
 	(fp_rect
-		(start -2.2 -1.75)
-		(end 2.2 1.75)
+		(start -2.75 -1.75)
+		(end 2.75 1.75)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -119,28 +119,32 @@
 			)
 		)
 	)
-	(pad "1" smd rect
-		(at -1.5 0.885)
-		(size 0.55 1)
+	(pad "1" smd roundrect
+		(at -1.75 0.91)
+		(size 1.5 0.62)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
 		(uuid "8a8bb359-cd86-4789-a50a-edebe1c813ef")
 	)
-	(pad "2" smd rect
-		(at -1.5 -0.885)
-		(size 0.55 1)
+	(pad "2" smd roundrect
+		(at -1.75 -0.91)
+		(size 1.5 0.62)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
 		(uuid "8be78cb2-b8a2-4bc1-a697-3f0a5b7da45b")
 	)
-	(pad "3" smd rect
-		(at 1.5 -0.885)
-		(size 0.55 1)
+	(pad "3" smd roundrect
+		(at 1.75 -0.91)
+		(size 1.5 0.62)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
 		(uuid "3f4eeca9-9024-4fb8-a592-37b34bdaeb19")
 	)
-	(pad "4" smd rect
-		(at 1.5 0.885)
-		(size 0.55 1)
+	(pad "4" smd roundrect
+		(at 1.75 0.91)
+		(size 1.5 0.62)
 		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
 		(uuid "bb9ddafb-268c-418d-b1f7-1b1bd5ce909b")
 	)
 	(embedded_fonts no)

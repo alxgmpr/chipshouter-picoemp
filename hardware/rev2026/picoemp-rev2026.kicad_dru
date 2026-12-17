@@ -121,19 +121,7 @@
 # copper_edge_clearance errors on J3's pads; naming J3 clears all 5.
 (rule "Edge-mount SMA pads may reach the board edge"
 	(constraint edge_clearance (min 0mm))
-	(condition "A.memberOfFootprint('J1') || A.memberOfFootprint('J3')"))
-
-# T1/T2 are ATB322524-0110 transformers. Primary-to-secondary spacing inside the
-# package is 0.770 mm, below the 1 mm barrier. That is the part's own geometry,
-# not a routing choice, and upstream shipped and hi-pot tested it. Scoped to pad
-# pairs within one package so it cannot relax anything the designer controls.
-(rule "ATB3225 intra-package pad spacing - T1"
-	(constraint clearance (min 0.75mm))
-	(condition "A.memberOfFootprint('T1') && B.memberOfFootprint('T1')"))
-
-(rule "ATB3225 intra-package pad spacing - T2"
-	(constraint clearance (min 0.75mm))
-	(condition "A.memberOfFootprint('T2') && B.memberOfFootprint('T2')"))
+	(condition "A.memberOfFootprint('J101') || A.memberOfFootprint('J202')"))
 
 # Q2 (TO-252 / DPAK) has NO exception here, deliberately. UNRESOLVED - see below.
 #

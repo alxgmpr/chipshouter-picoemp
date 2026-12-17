@@ -106,7 +106,7 @@ def test_dru_uses_no_silently_dead_condition_functions():
     KiCad parses the rule, reports nothing, and the constraint silently enforces
     nothing. ``memberOf()`` is the pre-v7 spelling of ``memberOfFootprint()`` and
     is exactly this trap: it looks correct and does nothing. Verified against
-    this board -- ``memberOfFootprint('J1')`` fires, ``memberOf('J4')`` does not.
+    this board -- ``memberOfFootprint('J101')`` fires, ``memberOf('J102')`` does not.
     """
     import re
     dru = conftest.PRO.with_suffix('.kicad_dru').read_text()
@@ -130,8 +130,7 @@ def test_package_exceptions_come_after_the_broad_rules():
     dru = conftest.PRO.with_suffix('.kicad_dru').read_text()
     barrier = dru.index('"HV isolation barrier"')
     for exc in ('"Edge-mount SMA pads may reach the board edge"',
-                '"ATB3225 intra-package pad spacing - T1"',
-                '"ATB3225 intra-package pad spacing - T2"'):
+                ):
         assert exc in dru, f'missing documented exception {exc}'
         assert dru.index(exc) > barrier, (
             f'{exc} is defined before the broad barrier rule, so the barrier '
@@ -165,11 +164,11 @@ def test_edge_mount_sma_exception_covers_both_connectors():
     """
     dru = conftest.PRO.with_suffix('.kicad_dru').read_text()
     rules = '\n'.join(l for l in dru.splitlines() if not l.lstrip().startswith('#'))
-    assert "memberOfFootprint('J4')" not in rules, (
-        'J4 is the HV terminal block since Rev B, not an SMA; an edge-clearance '
+    assert "memberOfFootprint('J102')" not in rules, (
+        'J102 is the HV terminal block since Rev B, not an SMA; an edge-clearance '
         'exception for it is a stale designator'
     )
-    for ref in ('J1', 'J3'):
+    for ref in ('J101', 'J202'):
         assert f"memberOfFootprint('{ref}')" in dru, (
             f'{ref} is an edge-mount SMA but has no copper-to-edge exception; '
             'its pads will flag against the 0.5 mm board constraint'

@@ -4,7 +4,7 @@
 # most CHARGE_TIMEOUT_MS, reports whether CHARGED asserted, then stops the
 # PWM unconditionally and waits for the operator to discharge with SW3.
 #
-# SAFETY: J1's centre pin carries HV_RAIL from the moment CHARGED asserts
+# SAFETY: J101's centre pin carries HV_RAIL from the moment CHARGED asserts
 # until discharge -- not only during a pulse. Cap it, keep the shield on,
 # and hold SW3 for a second before touching anything.
 #
@@ -36,7 +36,7 @@ IDLE_MIN_V = 2.9      # at or above this, the opto is off
 
 
 def pwm_off():
-    """Drive HVPWM actively low. Q3's gate then sits at GND through R5."""
+    """Drive HVPWM actively low. Q4's gate then sits at GND through R10."""
     Pin(PIN_HVPWM, Pin.OUT).low()
 
 
@@ -49,7 +49,7 @@ def pwm_on():
 
 def main():
     print('=== PicoEMP charge test (Phase 3) ===')
-    print('Shield on. SMA capped. Hands clear of J1.')
+    print('Shield on. SMA capped. Hands clear of J101.')
 
     pwm_off()
     # Both CHARGED pads must be configured. The RP2040 resets every GPIO pad
@@ -119,7 +119,7 @@ def main():
     hv_led.off()
     print('=== RESULT: FAIL -- CHARGED still asserted after %d ms ==='
           % DISCHARGE_TIMEOUT_MS)
-    print('The rail may still be live. Hold SW3 and do not touch J1.')
+    print('The rail may still be live. Hold SW3 and do not touch J101.')
 
 
 main()
