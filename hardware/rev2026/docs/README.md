@@ -5,6 +5,8 @@
 | [design-notes.md](design-notes.md) | Why the board is built this way — the isolation barrier, the shield, circuit topology, and the traps worth knowing before you edit anything |
 | [bringup.md](bringup.md) | What was measured on the first assembled board, phase by phase, including two defects found along the way |
 | [open-issues.md](open-issues.md) | What is still wrong or unverified |
+| [../CHANGES-FROM-UPSTREAM.md](../CHANGES-FROM-UPSTREAM.md) | Every modification against upstream REV04, as CC BY-SA requires |
+| [../NOTICE.md](../NOTICE.md) | Attribution, and the terms of the third-party 3D models |
 
 Primary sources live outside this folder:
 
