@@ -1354,7 +1354,7 @@
 				)
 			)
 			(property "Description" "Unpolarized capacitor, small symbol"
-				(at 0 0 0)
+				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1404,7 +1404,7 @@
 						(xy -1.524 -0.508) (xy 1.524 -0.508)
 					)
 					(stroke
-						(width 0.3302)
+						(width 0.3048)
 						(type default)
 					)
 					(fill
@@ -5718,12 +5718,6 @@
 		(uuid "e8ad3d4b-8355-4079-b2a0-bb6b0aaa9b8b")
 	)
 	(junction
-		(at 318.77 236.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e8bfddbd-7e8e-42cc-957d-303d10643384")
-	)
-	(junction
 		(at 330.2 345.44)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6245,16 +6239,6 @@
 			(type default)
 		)
 		(uuid "397dfea6-d692-4831-a38f-7671971b4ac8")
-	)
-	(wire
-		(pts
-			(xy 318.77 236.22) (xy 317.5 236.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cbcc768-9a8b-4740-a27a-d8e4422d7dd4")
 	)
 	(wire
 		(pts

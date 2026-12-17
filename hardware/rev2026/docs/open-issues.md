@@ -112,10 +112,10 @@ outputs, and this board ties them, so ERC saw two outputs on one net. That used
 to be a stored exclusion; the 10.99 nightly words the violation differently and
 the exclusion stopped matching.
 
-**6 warnings:** five `lib_symbol_mismatch` on `C_Small` (`C1`, `C2`, `C3`, `C5`,
-`C6`) — the stock `Device` library has changed since the symbols were placed —
-and one `unconnected_wire_endpoint` at (318.77 mm, 236.22 mm), a dangling
-1.27 mm wire stub. All harmless.
+**0 warnings.** The embedded `C_Small` symbol was brought in line with the
+stock `Device` library (a line width and a hidden field's position — no pin
+changes), and a dangling 1.27 mm wire stub beside `Q1` was removed. The netlist
+is identical before and after.
 
 `tests/test_plugin_paths.py` fails on a machine without the `kicad-happy` plugin
 installed. That does not concern the board.
