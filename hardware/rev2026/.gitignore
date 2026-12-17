@@ -19,3 +19,6 @@ bom/ibom.html
 # Board-specific layout scripts (copied from the carrier projects and written for
 # the Dec 2026 rework). Local only.
 tools/layout/
+
+# Agent orientation notes. Local only.
+CLAUDE.md
