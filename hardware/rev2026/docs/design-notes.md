@@ -53,7 +53,9 @@ netclass. That class is exactly `HV_RAIL`, `HV_RTN`, `HV_RECT`, `HV_OUT`,
   creepage across the HV calibration tap. Pin 1 (square pad, north) is
   `HV_SENSE` and pin 2 (south) is `HV_RTN`; the wire entry faces west, toward
   `SW3`. It was turned 180° on 2026-12-17 — the copper did not move, only the
-  body and the pin numbers.
+  body and the pin numbers — and later the same day moved 0.5 mm east, to
+  (133.100, 152.920), to keep its courtyard off `C3`'s. Silk names the two
+  pins `SENSE` and `RTN`.
 - **A different HV shield.** See below.
 
 ---
@@ -228,6 +230,86 @@ re-downloads and re-axes both.
 
 ---
 
+## Layout rework, 2026-12-17
+
+Same circuit, same netlist apart from the three fiducials. What moved and why:
+
+**Stock hand-solder footprints.** Every 0603/0805/2010/2512/2220 passive, the
+0603 LEDs, `D2`, `D7`, `Q3`/`Q4`, `U2` and the Pico are now KiCad's own
+`…_HandSolder` / `…_Handsoldering` variants. `D7` uses `D_SOD-323_HandSoldering`
+because the stock library has no hand-solder SOD-323F; its pads cover the
+SOD-323F land and extend past it. `U1` is `RaspberryPi_Pico_SMD_HandSolder`,
+which has no pads for the Pico's underside test points and adds four NPTH
+holes under the USB connector — `TRIG_IN` on B.Cu runs at y = 60.15, between
+those holes and the board notch. What stays project-local: `D_SOD-123FL`
+(`D1`, `D3`–`D5`), `SOP-6_LDA111`, `ATB322524`, the TL3301 switch, the Linx
+SMA and the Phoenix block.
+
+**`Q2` is `TO-252-2`, turned 180°** — tab south, feeding `J1`'s west shell pad
+directly (2.5 mm of 1.0 mm track), legs north. The emitter reaches `C3`'s
+`HV_RTN` pad along y = 160.2, under the body, 0.86 mm from the tab. `Q2` sits
+at x = 119.190 because its body has to clear the MH2 screw boss.
+
+**`C3` is 1.27 mm off `J1`'s centre pin** (was 2.51). It cannot be on the axis:
+its `HV_RTN` pad has to stay 0.8 mm from `Q2`'s `HV_OUT` tab, and `Q2` cannot
+go further west.
+
+**Symmetry about x = 124.390.** `D5`/`D4` at ±6.35, `D3` on the axis with `R6`
+between `D5` and `D3`, all at y = 123.8. `Q4`/`Q3` at ±9.71, y = 130.6. `R10`
+and `R5` stand vertical at ±9.21. `Q1` is on the axis (124.400 — it shares
+`J5`'s 2.54 mm grid, 0.010 off), and `R1` is on `Q1` pin 1's x.
+`CHARGED` runs under `D3` between its pads on the way to `Q1` pin 5.
+
+**GND is a pour, not tracks.** The `MCU GND Pour` zone now extends south over
+the driver stage: to y = 136.7 either side of `Q1`, and to y = 128.3 (the
+bottom of `Q1`'s logic-side pads) between x = 119.6 and 129.2. It stays 1.6 mm
+or more from every HV pad; the 1 mm barrier rule still governs. No GND track
+is left anywhere on the board. Five GND vias sit beside pads the pour reaches
+only through a neck (`U2` pin 3, and four in the driver stage).
+
+**Stitching is a KiCad Via Stitching generator** — one `via_stitch` group on
+GND, Poisson layout, 1.5 mm pitch, 0.6/0.3 vias, outline (104.69, 45.57) to
+(144.09, 128.0). `kicad-cli` cannot rebuild generators, so the 362 member
+vias were placed by `tools/layout/stitch_gen.py` (Poisson-disc, kept only
+where a via is wholly inside the fill on both layers, off pads, off the
+Pico's underside test points and off silk). "Rebuild generators" in the board
+editor replaces them with KiCad's own pattern; check silk and DRC afterwards.
+
+**Corners are arcs.** New routing is drawn with tangent fillets (1.0 mm where
+it fits, 0.5–0.6 mm otherwise) and the remaining two-segment corners were
+rounded by `tools/layout/fillet_loop.py`. T-junctions and corners inside pads
+are left as they are.
+
+**Trigger buffer cluster** (`U2`, `C6`, `R14`–`R16`) is re-laid on a grid:
+`U2` pin 4, `R16`, `R14` and `J6` pin 1 share x = 111.0. `+3V3` reaches `U2`
+from a via at (117.4, 61.3).
+
+**LED rows** are at y = 83.7 (`D6`/`R11` west, `D9`/`R13` east, mirrored) and
+y = 89.2 (`D8`/`R12`), each with its designators above and its label below.
+
+**Fiducials `FID1`–`FID3` are gone** from schematic and board — the board is
+hand-assembled.
+
+**Silk** is Obel Mono ExtraBold throughout (`(face "Obel Mono ExtraBold")`;
+the font must be installed, it is not embedded). Designators are 0.8 mm,
+horizontal, centred on their part; mirrored parts carry mirrored designators.
+The title block is horizontal, south-west of the Pico. KiCad reports one
+`line_width` warning for the title block's thin strokes; that is accepted.
+A `(render_cache …)` is keyed on text and angle only, so after changing a font
+or size by script, strip the caches (`tools/layout/strip_cache.py`) before the
+next save or the old glyphs stay.
+
+**The board file is in the 20261031 format** (current nightly). Footprints
+carry a `(transform …)` and child coordinates are local.
+
+The scripts that did this are in `tools/layout/` (gitignored): `rt.py`
+(routing helpers), `hv_relayout.py`, `north_relayout.py`, `tidy.py`,
+`q2_shift.py`, `silk_pass.py`, `stitch_gen.py`, `render.py`. They were applied
+in that order and are not meant to be run again on the saved board, except
+`silk_pass.py`, `stitch_gen.py` and `render.py`, which are re-runnable.
+
+---
+
 ## Cautions
 
 **Do not trust the as-received board's imported footprints.** At least one —
@@ -255,7 +337,7 @@ that survives it and the only reliable way to repair it. Note that
 episode; it is not a safety net for this failure mode.
 
 **Teardrops are materialized zone objects** — `(zone ... (attr (teardrop ...)))`,
-197 of the board's 198 zones. The `(teardrops ... (enabled ...))` block inside
+141 of the board's 142 zones. The `(teardrops ... (enabled ...))` block inside
 each pad is only the regeneration parameters; setting `enabled no` does not
 remove existing teardrop copper.
 
@@ -267,14 +349,19 @@ edge-clearance results change. Always run it in place.
 
 ## Settled — don't re-derive these
 
-- **`Q2`'s DPAK pad spacing is 1.080 mm.** An older note flagged a 0.080 mm DRC
-  reading as fab-blocking; it was spurious.
+- **`Q2` has no centre-lead pad.** The footprint is the stock `TO-252-2`: gate
+  and emitter legs 4.56 mm apart, collector on the tab only. The DPAK's centre
+  lead is cropped at the body and was never a connection. (Until 2026-12-17 the
+  footprint was `TO-252-3_TabPin2`, whose 1.080 mm leg spacing an older note
+  once misread as a 0.080 mm DRC failure.)
 - **`LDA111` pad 3 parity.** The symbol has five pins and the footprint six pads,
   because pin 3's lead physically exists while being electrically NC. Do not
   delete the pad — that would leave a lead unsoldered.
 - **`SW3`'s height is not a problem.** `lib/models/TL3301AF160QJ.STEP` gives
   4.64 mm against the shield's 15.05 mm cavity.
-- **`HV_GATE` through MH2** clears by 0.452 mm against a 0.250 mm rule.
+- **`HV_GATE` no longer passes MH2.** With `Q2` turned 180° the gate leg is the
+  north-east one; the gate run comes down the west side at x = 111.9 and
+  crosses to it along y = 156.4, 0.9 mm below `SW3`'s pads.
 - **MH1/MH2's old 32.000 mm spacing was never a shield dimension.** It was
   40.010 minus two 4.000 mm corner insets; upstream REV04's fab drill has the
   identical pattern.

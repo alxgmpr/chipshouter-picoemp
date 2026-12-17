@@ -12,7 +12,7 @@ predates Rev B and is wrong.
 | `gerbers/` | 9 fab layers + PTH/NPTH Excellon drill and drill maps, plus the `.gbrjob` |
 | `picoemp-rev2026-gerbers.zip` | the same, zipped for upload |
 | `bom.csv` | 31 lines, 46 placed parts, with MPN / Manufacturer / DigiKey and a DNP column |
-| `positions.csv` | 52 entries — 46 parts + 3 mounting holes + 3 fiducials |
+| `positions.csv` | 49 entries — 46 parts + 3 mounting holes |
 | `netlist.ipc` | IPC-D-356 netlist for bare-board electrical test |
 
 ## ⚠️ Before ordering
@@ -24,8 +24,12 @@ predates Rev B and is wrong.
   before you order.** Nobody has fabbed from *these* files yet; board #1 was
   built from an earlier, different layout.
 - **Read [`../docs/open-issues.md`](../docs/open-issues.md) first.** It lists
-  what no automated check covers. The shield fit was checked in 3D on 2026-12-16
-  and nothing overlaps.
+  what no automated check covers. The shield fit was checked in 3D on 2026-12-17,
+  after the layout rework, and nothing overlaps.
+- **Silk is an outline font (Obel Mono ExtraBold).** The gerbers carry it as
+  polygons, so the fab needs nothing; KiCad needs the font installed to show
+  or re-plot it correctly.
+- **362 stitching vias, 0.6/0.3 mm**, plus 14 others. No fiducials.
 - **`J5` and `J6` have no MPN.** Generic 2.54 mm headers, cut from a strip.
 
 ## Regenerating

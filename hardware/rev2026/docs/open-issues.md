@@ -1,7 +1,8 @@
 # Open issues — Rev-2026
 
 Known-imperfect things in the current design. Both gates pass
-(94 of 95 tests — see ERC below; DRC 0 violations, 0 unconnected, 0 schematic-parity issues), so
+(94 of 95 tests — see ERC below; DRC 0 errors, 0 unconnected, 0 schematic-parity issues, and one
+accepted `line_width` warning for the outline-font title block), so
 nothing here is a DRC failure — these are the problems no rule models.
 
 Last reviewed 2026-12-17.
@@ -10,28 +11,34 @@ Last reviewed 2026-12-17.
 
 ## Layout
 
-**Shield fit, measured in 3D on 2026-12-16.** The board was exported to STEP,
-Hammond's 1551G model placed on it, and every part checked for overlapping
-volume against the box and against every other part. **Nothing overlaps.**
-Smallest gaps to the box:
+**Shield fit, measured in 3D on 2026-12-17** (after the layout rework). The
+board was exported to STEP, Hammond's 1551G model placed on it, and every part
+checked for overlapping volume against the box and against every other part.
+**Nothing overlaps.** Smallest gaps to the box:
 
 | Part | Gap | |
 |---|---|---|
 | `J5` | 0.35 mm | outside the north wall |
-| `R6` | 0.39 mm | |
 | `J1` | 0.50 mm | the SMA pass-through in the south wall |
-| `C3` | 0.56 mm | |
+| `R6` | 0.71 mm | |
 | `D3` / `D4` / `D5` | 0.72 mm | |
-| `Q2` | 0.86 mm | |
-| `J4` | ≥ 1.03 mm | under an internal standoff — see design-notes.md. Turned 180° on 2026-12-17 and not re-measured; its tallest point is 9.97 mm under an 11.0 mm post, so the gap cannot be smaller |
+| `Q2` | 0.84 mm | to the south wall. In plan its body is 0.52 mm from the MH2 screw boss; the 3D gap there is larger |
+| `C3` | 0.90 mm | |
+| `J4` | 1.03 mm | under an internal standoff — see design-notes.md |
+| `Q3` | 1.08 mm | to the MH1 screw boss |
+| `R5` | 1.55 mm | under the MH1 boss; 0.45 mm tall |
 
-An earlier courtyard-based estimate listed `R6`, `C3` and `D3`/`D4`/`D5` as
-intruding on the rim band. In 3D they clear.
+The pads of `R6` (north) and `C3` (south) end 0.14 mm and 0.25 mm inside the
+rim's inner face. The parts clear; a heavy solder fillet on those two pad ends
+is the thing to keep small.
+
+The same check reports `SW3`'s STEP model sitting 6.2 mm³ into the board. That
+is the model's own seating offset; `SW3`'s footprint was not changed.
 
 **`MH1` and `R5` are fine.** The #4 screws enter from the underside, so the head
-is never near `R5`. `R5` is 1.55 mm from the box and 1.39 mm from the screw
-shank. The Ø3.2 holes are a clearance fit for a #4 screw (2.85 mm); the `M3` in
-the footprint name is only a name.
+is never near `R5`. `R5` is 1.55 mm from the box and 0.70 mm from the screw
+shank (it moved beside the hole on 2026-12-17). The Ø3.2 holes are a clearance
+fit for a #4 screw (2.85 mm); the `M3` in the footprint name is only a name.
 
 **The lid is not modelled.** Hammond's lid STEP was not available, so the
 underside cover's inner recess is unverified. `J4`'s pins stand 1.9 mm below the
@@ -54,6 +61,19 @@ spec. There is no TL3301 datasheet in this repo, only a STEP model, so this is
 
 **`J5` / `J6` have no MPN.** Generic 2.54 mm headers, normally bought as a strip
 and cut. A BOM export needs a distributor line for them.
+
+**`D7`'s footprint is the nearest stock hand-solder one, not an exact match.**
+`D_SOD-323_HandSoldering` — the stock library has no hand-solder SOD-323F. Its
+pads cover the SOD-323F land and extend past it; chosen from the two land
+patterns, not from the MM3Z18VB datasheet.
+
+**The stitching vias were not placed by KiCad.** The Via Stitching generator
+group is real, but `kicad-cli` cannot populate one, so its 362 members were
+placed by script. "Rebuild generators" in the board editor replaces them with
+KiCad's own Poisson pattern — re-check DRC and silk afterwards.
+
+**Refs for `D3`/`D4`/`D5`/`R6` sit at the shield rim.** There is no closer free
+spot; the rim rests on part of that text.
 
 **`J4` has no creepage slot.** The plan called for a routed slot between its two
 HV pads. Not done — the 5.08 mm Phoenix MKDSN part gives 2.480 mm pad-to-pad,

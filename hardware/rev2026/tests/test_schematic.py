@@ -8,7 +8,6 @@ import kicad_parse as kp
 EXPECTED_REFS = {
     'C1', 'C2', 'C3', 'C5', 'C6',
     'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9',
-    'FID1', 'FID2', 'FID3',
     'J1', 'J2', 'J3', 'J4',
     'MH1', 'MH2', 'MH3',
     'J5', 'J6',
@@ -149,25 +148,31 @@ def test_mosfets_use_numeric_pin_symbol(syms):
 # instead of an exact-match, since the point of that test is "not 2.54mm /
 # is a wide pitch", not one specific part.
 FOOTPRINTS = {
-    'C1': 'Capacitor_SMD:C_0805_2012Metric',
-    'C2': 'Capacitor_SMD:C_0805_2012Metric',
-    'C3': 'Capacitor_SMD:C_2220_5750Metric',
-    'C5': 'Capacitor_SMD:C_0603_1608Metric',
-    'C6': 'Capacitor_SMD:C_0603_1608Metric',
+    # Passives, LEDs and the small-signal semis are the stock KiCad hand-solder
+    # variants since 2026-12-17 (the board is assembled by hand).
+    'C1': 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder',
+    'C2': 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder',
+    'C3': 'Capacitor_SMD:C_2220_5750Metric_Pad1.97x5.40mm_HandSolder',
+    'C5': 'Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder',
+    'C6': 'Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder',
     'D1': 'picoemp:D_SOD-123FL',
-    'D2': 'Diode_SMD:D_SMA',
+    'D2': 'Diode_SMD:D_SMA_Handsoldering',
     'D3': 'picoemp:D_SOD-123FL',
     'D4': 'picoemp:D_SOD-123FL',
     'D5': 'picoemp:D_SOD-123FL',
-    'D7': 'Diode_SMD:D_SOD-323F',
+    # No hand-solder SOD-323F exists in the stock library; the SOD-323 one
+    # covers the SOD-323F land with longer pads.
+    'D7': 'Diode_SMD:D_SOD-323_HandSoldering',
     'Q1': 'picoemp:SOP-6_LDA111',
-    'Q2': 'Package_TO_SOT_SMD:TO-252-3_TabPin2',
-    'Q3': 'Package_TO_SOT_SMD:SOT-23',
-    'Q4': 'Package_TO_SOT_SMD:SOT-23',
+    # TO-252-2: gate, emitter and the tab. The cropped centre lead gets no pad;
+    # the collector is the tab alone.
+    'Q2': 'Package_TO_SOT_SMD:TO-252-2',
+    'Q3': 'Package_TO_SOT_SMD:SOT-23_Handsoldering',
+    'Q4': 'Package_TO_SOT_SMD:SOT-23_Handsoldering',
     'T1': 'picoemp:ATB322524',
     'T2': 'picoemp:ATB322524',
-    'U1': 'Module:RaspberryPi_Pico_SMD',
-    'U2': 'Package_TO_SOT_SMD:SOT-23-5',
+    'U1': 'Module:RaspberryPi_Pico_SMD_HandSolder',
+    'U2': 'Package_TO_SOT_SMD:SOT-23-5_HandSoldering',
     'J1': 'picoemp:SMA_Linx_CONSMA020_062_G_EdgeMount',
     'J2': 'Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal',
     # J3 is the trigger SMA and J4 the HV terminal block. These were the
@@ -177,9 +182,9 @@ FOOTPRINTS = {
     'J4': 'picoemp:TerminalBlock_Phoenix_MKDSN-1,5-2-5.08_1x02_P5.08mm_Horizontal',
     'J5': 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical',
     'J6': 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',
-    'R14': 'Resistor_SMD:R_0603_1608Metric',
-    'R15': 'Resistor_SMD:R_0603_1608Metric',
-    'R16': 'Resistor_SMD:R_0603_1608Metric',
+    'R14': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
+    'R15': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
+    'R16': 'Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder',
     'SW1': 'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC7xxJ',
     'SW2': 'Button_Switch_SMD:SW_Push_1P1T_NO_CK_KSC7xxJ',
     'SW3': 'picoemp:SW_Push_ESwitch_TL3301AJ',
