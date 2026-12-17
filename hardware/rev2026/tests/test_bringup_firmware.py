@@ -22,6 +22,7 @@ REPO = conftest.ROOT.parents[1]
 BRINGUP = REPO / 'firmware' / 'micropython' / 'bringup.py'
 CHARGETEST = REPO / 'firmware' / 'micropython' / 'chargetest.py'
 TRIGTEST = REPO / 'firmware' / 'micropython' / 'trigtest.py'
+BOARD1 = REPO / 'firmware' / 'micropython' / 'cspico_board1.py'
 
 # Raspberry Pi Pico GPIO number -> physical pad number on the module.
 # The Pico is not regularly numbered (GND pads interrupt the sequence at
@@ -252,6 +253,78 @@ def test_chargetest_has_a_charge_timeout():
     assert 'CHARGE_TIMEOUT_MS' in consts, 'no CHARGE_TIMEOUT_MS in chargetest.py'
     assert 0 < consts['CHARGE_TIMEOUT_MS'] <= 30000, \
         f"CHARGE_TIMEOUT_MS = {consts['CHARGE_TIMEOUT_MS']} is not a sane bound"
+
+
+def test_board1_controller_pin_map_matches_netlist(node_to_net):
+    expected = {
+        'PIN_HVPWM': 'HVPWM',
+        'PIN_HVPULSE': 'HVPULSE',
+        'PIN_PULSE_SW': 'PULSE_SW',
+        'PIN_CHARGED': 'CHARGED',
+        'PIN_CHARGED_ADC': 'CHARGED',
+    }
+    consts = _constants(BOARD1)
+    for name, fragment in expected.items():
+        gpio = consts[name]
+        node = f'U1.{GPIO_TO_PAD[gpio]}'
+        assert fragment in node_to_net[node]
+
+
+def test_board1_controller_has_no_blocking_post_pulse_delay():
+    """The old 250 ms sleep caused valid button presses to be missed."""
+    tree = ast.parse(BOARD1.read_text())
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+    sleeps = [n for n in calls if isinstance(n.func, ast.Attribute)
+              and n.func.attr == 'sleep_ms']
+    values = [n.args[0].value for n in sleeps if n.args
+              and isinstance(n.args[0], ast.Constant)]
+    assert values == [1]
+
+
+def test_board1_controller_configures_both_charged_pads():
+    consts = _constants(BOARD1)
+    assert consts['PIN_CHARGED'] == 18
+    assert consts['PIN_CHARGED_ADC'] == 26
+
+
+def test_board1_controller_charge_gates_every_pulse():
+    """Every HVPULSE high transition must be under the full charge gate."""
+    tree = ast.parse(BOARD1.read_text())
+    highs = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Attribute) and n.func.attr == 'high'
+             and isinstance(n.func.value, ast.Name)
+             and n.func.value.id == 'pulse_out']
+    assert len(highs) == 1
+    parent = {}
+    for node in ast.walk(tree):
+        for child in ast.iter_child_nodes(node):
+            parent[child] = node
+    node = highs[0]
+    while node in parent and not isinstance(parent[node], ast.If):
+        node = parent[node]
+    assert node in parent
+    gate = ast.unparse(parent[node].test)
+    for condition in ('charged', 'discharged_since_pulse', 'pulse_requested'):
+        assert condition in gate
+    assert 'enabled' not in gate
+
+
+def test_board1_controller_keeps_charger_on_while_armed():
+    """Stopping PWM at CHARGED makes the rail and HV LED cycle at idle."""
+    tree = ast.parse(BOARD1.read_text())
+    starts = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+              and isinstance(n.func, ast.Attribute)
+              and isinstance(n.func.value, ast.Name)
+              and n.func.value.id == 'charger' and n.func.attr == 'start']
+    assert len(starts) == 1
+    parent = {}
+    for node in ast.walk(tree):
+        for child in ast.iter_child_nodes(node):
+            parent[child] = node
+    node = starts[0]
+    while node in parent and not isinstance(parent[node], ast.If):
+        node = parent[node]
+    assert ast.unparse(parent[node].test) == 'enabled'
 
 
 def test_trigtest_pin_map_matches_netlist(node_to_net):
