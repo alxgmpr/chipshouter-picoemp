@@ -115,8 +115,9 @@ def test_q3_gate_source_drain_pin_mapping(netlist_membership):
         'Q3 pin 1 (Gate) must share a net with D3 pin 1 (cathode / gate drive)'
     assert _shares_net(netlist_membership, 'Q3.2', 'C1.1'), \
         'Q3 pin 2 (Source) must be grounded (shares GND with C1 pin 1)'
-    assert _shares_net(netlist_membership, 'Q3.3', 'T1.1'), \
-        'Q3 pin 3 (Drain) must share a net with T1 pin 1 (primary winding)'
+    # T1's winding ends are reversed (see the transformer test): the drain is on pin 4.
+    assert _shares_net(netlist_membership, 'Q3.3', 'T1.4'), \
+        'Q3 pin 3 (Drain) must share a net with T1 pin 4 (primary winding, reversed ends)'
 
 
 def test_q4_gate_source_drain_pin_mapping(netlist_membership):
@@ -146,17 +147,21 @@ def test_transformers_have_all_four_pins_and_correct_winding_grouping(netlist_me
         'T2 pin 1 (primary) must share a net with Q4 pin 3 (Drain)'
     assert _shares_net(netlist_membership, 'T2.4', 'C5.2'), \
         'T2 pin 4 (primary) must share a net with C5 pin 2 (reservoir cap)'
-    assert _shares_net(netlist_membership, 'T1.1', 'Q3.3'), \
-        'T1 pin 1 (primary) must share a net with Q3 pin 3 (Drain)'
-    assert _shares_net(netlist_membership, 'T1.4', 'C1.2'), \
-        'T1 pin 4 (primary) must share a net with C1 pin 2 (reservoir cap)'
+    # T1 has BOTH windings reversed (1<->4, 2<->3; the schematic instance is
+    # mirrored) so the gate-drive end lands above Q2's gate and the return
+    # above Q2's emitter. Reversing both windings leaves V(sec) = n*V(pri)
+    # unchanged, so the drain moves to pin 4 and the cap to pin 1.
+    assert _shares_net(netlist_membership, 'T1.4', 'Q3.3'), \
+        'T1 pin 4 (primary, reversed) must share a net with Q3 pin 3 (Drain)'
+    assert _shares_net(netlist_membership, 'T1.1', 'C1.2'), \
+        'T1 pin 1 (primary, reversed) must share a net with C1 pin 2 (reservoir cap)'
 
     # Secondary (pins 2, 3): rectifier diode anodes, not the primary side.
     assert _shares_net(netlist_membership, 'T2.2', 'D2.2'), \
         'T2 pin 2 (secondary) must share a net with D2 pin 2 (anode)'
     assert _shares_net(netlist_membership, 'T2.3', 'D6.2'), \
         'T2 pin 3 (secondary) must share a net with D6 pin 2 (anode)'
-    assert _shares_net(netlist_membership, 'T1.2', 'D6.2'), \
-        'T1 pin 2 (secondary) must share a net with D6 pin 2 (anode)'
-    assert _shares_net(netlist_membership, 'T1.3', 'R7.2'), \
-        'T1 pin 3 (secondary) must share a net with R7 pin 2'
+    assert _shares_net(netlist_membership, 'T1.3', 'D6.2'), \
+        'T1 pin 3 (secondary, reversed) must share a net with D6 pin 2 (anode)'
+    assert _shares_net(netlist_membership, 'T1.2', 'R7.2'), \
+        'T1 pin 2 (secondary, reversed) must share a net with R7 pin 2'

@@ -295,7 +295,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 1,
-          "td_enabled": false,
+          "td_enabled": true,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -308,11 +308,14 @@
       "track_widths": [
         0.0,
         0.2,
+        0.25,
         0.3,
         0.4,
         0.5,
+        0.6,
         0.8,
-        1.0
+        1.0,
+        1.5
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -665,9 +668,9 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "All Nets",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": -1,
+        "name": "Drive",
+        "pcb_color": "rgb(90, 220, 90)",
+        "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -684,9 +687,28 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "GND",
+        "pcb_color": "rgb(80, 120, 180)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "HV",
-        "pcb_color": "rgb(255, 0, 0)",
-        "priority": 0,
+        "pcb_color": "rgb(255, 128, 0)",
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.5,
         "tuning_profile": "",
@@ -703,14 +725,71 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "HV_Pulse",
+        "pcb_color": "rgb(255, 40, 40)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "Power",
-        "pcb_color": "rgb(0, 128, 0)",
-        "priority": 1,
+        "pcb_color": "rgb(255, 210, 0)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Primary",
+        "pcb_color": "rgb(190, 90, 255)",
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Trigger",
+        "pcb_color": "rgb(0, 220, 220)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       }
     ],
@@ -755,12 +834,80 @@
         "pattern": "/HV_GATE_DRV"
       },
       {
-        "netclass": "Power",
-        "pattern": "GND"
+        "netclass": "HV_Pulse",
+        "pattern": "/HV_RAIL"
+      },
+      {
+        "netclass": "HV_Pulse",
+        "pattern": "/HV_OUT"
+      },
+      {
+        "netclass": "HV_Pulse",
+        "pattern": "/HV_RTN"
       },
       {
         "netclass": "Power",
         "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/VEXT_IN"
+      },
+      {
+        "netclass": "Primary",
+        "pattern": "/T1_PRI_A"
+      },
+      {
+        "netclass": "Primary",
+        "pattern": "/T1_PRI_B"
+      },
+      {
+        "netclass": "Primary",
+        "pattern": "/T2_PRI_A"
+      },
+      {
+        "netclass": "Primary",
+        "pattern": "/T2_PRI_B"
+      },
+      {
+        "netclass": "Primary",
+        "pattern": "/PRI_CLAMP"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Trigger",
+        "pattern": "/TRIG_IN"
+      },
+      {
+        "netclass": "Trigger",
+        "pattern": "/TRIG_BUF"
+      },
+      {
+        "netclass": "Trigger",
+        "pattern": "/GP0"
+      },
+      {
+        "netclass": "Drive",
+        "pattern": "/HVPULSE"
+      },
+      {
+        "netclass": "Drive",
+        "pattern": "/HVPWM"
+      },
+      {
+        "netclass": "Drive",
+        "pattern": "/Q3_GATE"
+      },
+      {
+        "netclass": "Drive",
+        "pattern": "/Q4_GATE"
       }
     ]
   },

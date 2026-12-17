@@ -233,6 +233,55 @@ re-downloads and re-axes both.
 
 ---
 
+## HV half re-route, 2026-12-17
+
+Placement and routing pass on the HV half, ordered by current: the discharge
+loop first, then the gate loop, charge path and sense chain. The HV half now has
+no back-layer crossings. The only B.Cu signal copper is the `J101` shell
+bridge, which was there before.
+
+**`T1`'s winding ends are reversed** (1↔4 and 2↔3). The schematic instance carries
+`(mirror x)` and was not rewired. Reversing both windings leaves
+V(2)−V(3) = n·(V(1)−V(4)) unchanged, so the circuit is identical; the winding
+pairs also stay on the same footprint columns. What it buys: `HV_GATE_DRV` now
+leaves `T1` on the inner column, directly above `Q2`'s gate, and `HV_RTN` on the
+outer column above the emitter. The gate loop is two parallel lines
+(x = 118.64 and 115.04), with `R7` in the drive line and `R8`/`D6` between them.
+On the primary side the `Q3` drain drops straight to `T1.4` and `R3`/`C1` drop
+straight to `T1.1`. The drain no longer passes under `R3`. `T2` is unchanged.
+`tests/test_netlist_connectivity.py` expects the reversed ends.
+
+**Discharge loop as polygons.** `HV_OUT` (`Q2` tab → `J101` shell) is on F.Cu and
+B.Cu, stitched by four 0.8/0.4 vias below the tab. `HV_RTN` (`Q2` emitter → `C3`,
+and on to `J102`) is on F.Cu and B.Cu. The B.Cu polygon runs under `Q2` and `C3`
+as a return plane, stitched by nine vias. `HV_RAIL` (`C3` → `J101` centre pin) is
+on F.Cu only, because both of its pads are F-only. The filler applies the
+`.dru` clearances (0.8 mm RTN↔OUT/RAIL/SENSE, 1.0 mm barrier).
+`Q2`, `C3` and `J101` did not move.
+
+**Return trunk on the axis.** `HV_RTN` is one straight 1.0 mm line at
+x = 124.4 from `Q1.2` to `C3`. It passes through `SW3`'s `HV_RTN` pads and runs
+between `R1`'s pads (≥1.07 mm to each). `T2.3` and `J102.1` join it on straight
+horizontals.
+
+**Sense chain east of the trunk.** `R1` lies across the trunk, so
+`HV_SENSE_LED` drops straight from `Q1.1`. `SW3` (126.64, 149.235), `R2`
+(135.15, 146.45) and `J102` follow. `J102` keeps x = 133.1 and moved 3.76 mm
+south (pin 1 at y = 161.76, in line with `C3`'s `HV_RTN` pad). It is still under
+the (136.14, 155.27) standoff, with its entry still facing east.
+
+**Charge path.** `T2.2` → `D2` (135.64, 142.7, anode under `T2.2`) → `R2.1` is one
+vertical line. `HV_RAIL` continues down x = 138.2 and along y = 167.04 into
+`C3`.
+
+**Silk.** The `DISCHARGE` label sits under `SW3` at (125.0, 154.6). A second
+`DISCHARGE` label, at (133.1, 161.75), would have sat on `J102`'s pad and was
+removed. The `SENSE`/`RTN` labels moved with `J102`'s pins.
+
+The scripts are `tools/layout/hv2_route.py` and `hv2_silk.py` (gitignored, one-shot).
+
+---
+
 ## Rev B polish, 2026-12-17
 
 Layout and naming pass on top of the rework below. Netlist unchanged except

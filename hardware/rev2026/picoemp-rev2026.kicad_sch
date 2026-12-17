@@ -11962,6 +11962,7 @@
 	(symbol
 		(lib_id "picoemp:ATB322524")
 		(at 304.8 340.36 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
