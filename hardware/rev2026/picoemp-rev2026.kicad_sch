@@ -14857,6 +14857,7 @@
 		)
 		(pin "33"
 			(uuid "639e9889-a0c7-4249-8ec9-42bb7a7571a9")
+			(alternate "GND")
 		)
 		(pin "3"
 			(uuid "b3414fd1-495c-4d56-af3b-4dbaa1cd137e")

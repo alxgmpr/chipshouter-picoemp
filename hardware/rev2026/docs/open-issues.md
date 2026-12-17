@@ -1,7 +1,7 @@
 # Open issues — Rev-2026
 
 Known-imperfect things in the current design. Both gates pass
-(93 of 95 tests — see ERC below; DRC 0 violations, 0 unconnected, 0 schematic-parity issues), so
+(94 of 95 tests — see ERC below; DRC 0 violations, 0 unconnected, 0 schematic-parity issues), so
 nothing here is a DRC failure — these are the problems no rule models.
 
 Last reviewed 2026-12-16.
@@ -41,9 +41,6 @@ board and are the only thing under it.
 (131.390, 45.272) to (143.402, 45.298) and the east edge from (144.400, 46.298)
 to (144.390, 166.272) — 0.026 mm and 0.010 mm out. Harmless; square it when the
 outline is next touched.
-
-**The revision stamp is on silk twice**, both reading `Rev B 28.7.2026`. One
-should go.
 
 ---
 
@@ -109,13 +106,16 @@ The defect did not manifest on board #1 under stock firmware.
 
 ## ERC
 
-**1 error under the current KiCad nightly (10.99):** `pin_to_pin` — `U1` pin 3
-(`GND`) and pin 33 (`AGND`) are both typed power output and are tied together.
-The schematic has not changed since ERC last passed, so this is the newer ERC
-being stricter. It fails `tests/test_netlist.py::test_erc_clean`.
+**0 errors.** `U1` pin 33 (`AGND`) is set to the symbol's `GND` alternate, which
+is passive. The Pico symbol types both `GND` (pin 3) and `AGND` as power
+outputs, and this board ties them, so ERC saw two outputs on one net. That used
+to be a stored exclusion; the 10.99 nightly words the violation differently and
+the exclusion stopped matching.
 
-**1 warning:** `unconnected_wire_endpoint` at (318.77 mm, 236.22 mm) — a
-dangling 1.27 mm horizontal wire stub. Harmless.
+**6 warnings:** five `lib_symbol_mismatch` on `C_Small` (`C1`, `C2`, `C3`, `C5`,
+`C6`) — the stock `Device` library has changed since the symbols were placed —
+and one `unconnected_wire_endpoint` at (318.77 mm, 236.22 mm), a dangling
+1.27 mm wire stub. All harmless.
 
-`tests/test_plugin_paths.py` also fails on a machine without the `kicad-happy`
-plugin installed. Neither failure concerns the board.
+`tests/test_plugin_paths.py` fails on a machine without the `kicad-happy` plugin
+installed. That does not concern the board.

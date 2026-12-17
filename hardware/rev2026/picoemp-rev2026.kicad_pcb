@@ -14088,8 +14088,8 @@
 			(size 1.6 0.8)
 			(layers "F.Cu" "F.Mask")
 			(net "GND")
-			(pinfunction "AGND_33")
-			(pintype "power_out")
+			(pinfunction "GND_33")
+			(pintype "passive")
 			(options
 				(clearance outline)
 				(anchor rect)
@@ -17512,18 +17512,6 @@
 				(thickness 0.15)
 			)
 			(justify right bottom mirror)
-		)
-	)
-	(gr_text "PicoEMP 2026\nAlex Gompper\nRev B 28.7.2026"
-		(at 123.9 89.8 0)
-		(layer "B.SilkS" knockout)
-		(uuid "01641b22-9ca0-42f4-ac49-8e7d55af33be")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.2)
-			)
-			(justify bottom mirror)
 		)
 	)
 	(segment
