@@ -4,7 +4,7 @@ Known-imperfect things in the current design. Both gates pass
 (94 of 95 tests — see ERC below; DRC 0 violations, 0 unconnected, 0 schematic-parity issues), so
 nothing here is a DRC failure — these are the problems no rule models.
 
-Last reviewed 2026-12-16.
+Last reviewed 2026-12-17.
 
 ---
 
@@ -23,7 +23,7 @@ Smallest gaps to the box:
 | `C3` | 0.56 mm | |
 | `D3` / `D4` / `D5` | 0.72 mm | |
 | `Q2` | 0.86 mm | |
-| `J4` | 1.03 mm | under an internal standoff — see design-notes.md |
+| `J4` | ≥ 1.03 mm | under an internal standoff — see design-notes.md. Turned 180° on 2026-12-17 and not re-measured; its tallest point is 9.97 mm under an 11.0 mm post, so the gap cannot be smaller |
 
 An earlier courtyard-based estimate listed `R6`, `C3` and `D3`/`D4`/`D5` as
 intruding on the rim band. In 3D they clear.

@@ -50,7 +50,10 @@ netclass. That class is exactly `HV_RAIL`, `HV_RTN`, `HV_RECT`, `HV_OUT`,
   series, `R15` 10 k pulldown, `C6` decoupling, `R16` 0 Ω bypass (DNP), and an
   optional SMA input at `J3`.
 - **`J4` upgraded to a Phoenix `MKDSN 1,5/2-5,08`** — 5.08 mm pitch, for
-  creepage across the HV calibration tap.
+  creepage across the HV calibration tap. Pin 1 (square pad, north) is
+  `HV_SENSE` and pin 2 (south) is `HV_RTN`; the wire entry faces west, toward
+  `SW3`. It was turned 180° on 2026-12-17 — the copper did not move, only the
+  body and the pin numbers.
 - **A different HV shield.** See below.
 
 ---

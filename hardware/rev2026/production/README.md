@@ -1,7 +1,7 @@
 # Fabrication outputs
 
 Generated from `picoemp-rev2026.kicad_pcb` / `.kicad_sch` at the current
-`rev2026` HEAD, **2026-12-16**, with KiCad nightly (10.99) `kicad-cli`.
+`rev2026` HEAD, **2026-12-17**, with KiCad nightly (10.99) `kicad-cli`.
 
 These outputs use **Rev B designators** — `J3` is the trigger SMA, `J4` is the
 HV terminal block, `J5`/`J6` are the two headers. Anything labelled `P1`/`P2`/`P3`
