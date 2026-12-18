@@ -70,7 +70,8 @@ def test_pico_pin_assignment_unchanged(tmp_path):
 
     # Pico physical pad -> net name fragment it must belong to.
     expected = {'U1.19': 'HVPULSE', 'U1.24': 'CHARGED',
-                'U1.26': 'HVPWM', 'U1.31': 'CHARGED'}
+                'U1.21': 'HVPWM', 'U1.26': 'ARM_SW',
+                'U1.29': 'STATUS_LED', 'U1.32': 'CHARGE_LED', 'U1.34': 'HV_DET_LED', 'U1.31': 'CHARGED'}
     for node, frag in expected.items():
         assert node in node_to_net, f'{node} not connected'
         assert frag in node_to_net[node], \

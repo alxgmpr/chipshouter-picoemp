@@ -7,12 +7,12 @@ import utime
 
 def pwm_off():
     """Turn HV Transformer Off"""
-    hvpwm = Pin(20, Pin.OUT)
+    hvpwm = Pin(16, Pin.OUT)
     hvpwm.low()
 
 def pwm_on():
     """Turn HV Transformer On"""
-    hvpwm = PWM(Pin(20))
+    hvpwm = PWM(Pin(16))
     # The duty cycle & frequency have been emperically tuned
     # here to maximize the HV charge. This results in around
     # 250V on the HV capacitor. Setting duty cycle higher generally
@@ -24,15 +24,15 @@ def pwm_on():
 pwm_off()
 
 # Status LEDs:
-ledHv = Signal(Pin(6, Pin.OUT)) #HV 'on' LED (based on feedback)
+ledHv = Signal(Pin(28, Pin.OUT)) #HV 'on' LED (based on feedback)
 ledArm = Signal(Pin(27, Pin.OUT)) #Arm 'on' LED
-ledStatus = Signal(Pin(7, Pin.OUT)) #Simple status LED
+ledStatus = Signal(Pin(22, Pin.OUT)) #Simple status LED
 ledStatus.on()
 
 # Upstream's buttons had opposite "active" polarity, to simplify routing
 # on the original single-layer milled board. Rev-2026 puts both switches
 # on GND, so both are active-low against an internal pullup.
-buttonArm = Signal(Pin(28,  Pin.IN, pull=Pin.PULL_UP), invert=True)
+buttonArm = Signal(Pin(20,  Pin.IN, pull=Pin.PULL_UP), invert=True)
 buttonPulse = Signal(Pin(11, Pin.IN, pull=Pin.PULL_UP), invert=True)
 
 # The 'charged' input routes to two pins, one of them is an ADC pin.

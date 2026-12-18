@@ -61,7 +61,7 @@ TRIGTEST_PINS = {
 
 # GPIOs that must never appear in a script that claims it cannot make HV.
 FORBIDDEN_HV_GPIOS = {
-    20: 'HVPWM -- would enable charging',
+    16: 'HVPWM -- would enable charging',
     14: 'HVPULSE -- pulsing is out of scope',
 }
 
@@ -114,15 +114,15 @@ def test_bringup_pin_map_matches_netlist(node_to_net):
 
 @pytest.mark.parametrize('script', NO_HV_SCRIPTS, ids=NO_HV_IDS)
 def test_cannot_drive_hv(script):
-    """The no-HV scripts must not mention GP20 or GP14 at all.
+    """The no-HV scripts must not mention GP16 or GP14 at all.
 
-    This is deliberately blunt. Checking "GP20 is only used behind a guard"
+    This is deliberately blunt. Checking "GP16 is only used behind a guard"
     would require reasoning about reachability; checking that the number
     never appears is decidable, and costs nothing because neither script has
     a legitimate reason to reference either pin.
 
-    It does constrain unrelated literals -- a 20-second timeout would trip
-    it. That is the price of a decidable check, and 20000 ms says the same
+    It does constrain unrelated literals -- a 16-second timeout would trip
+    it. That is the price of a decidable check, and 16000 ms says the same
     thing.
     """
     literals = _int_literals(script)

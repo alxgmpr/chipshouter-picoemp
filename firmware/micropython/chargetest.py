@@ -1,6 +1,6 @@
 # PicoEMP commanded charge test -- Phase 3
 #
-# The ONLY script in this set that drives GP20 (HVPWM). It charges for at
+# The ONLY script in this set that drives GP16 (HVPWM). It charges for at
 # most CHARGE_TIMEOUT_MS, reports whether CHARGED asserted, then stops the
 # PWM unconditionally and waits for the operator to discharge with SW3.
 #
@@ -13,12 +13,12 @@
 from machine import Pin, PWM, ADC
 import utime
 
-PIN_HVPWM = 20
+PIN_HVPWM = 16
 PIN_CHARGED = 18
 # CHARGED lands on two Pico pads: GP18 (U1.24) and GP26/ADC0 (U1.31). Both
 # must be configured -- see the comment in main().
 PIN_CHARGED_ADC = 26
-PIN_HV_DET_LED = 6
+PIN_HV_DET_LED = 28
 
 # Empirically tuned upstream; ~250 V on C3. Do not retune.
 PWM_FREQ_HZ = 2500

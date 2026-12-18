@@ -1,7 +1,7 @@
 # PicoEMP bring-up self-test -- Phase 2
 #
 # Exercises every LED, both buttons and the CHARGED input, and prints a
-# structured result. It CANNOT make high voltage: GP20 (HVPWM) and GP14
+# structured result. It CANNOT make high voltage: GP16 (HVPWM) and GP14
 # (HVPULSE) are never referenced, so both stay high-Z and R5/R10 hold the
 # Q3/Q4 gates at GND. tests/test_bringup_firmware.py enforces that.
 #
@@ -11,10 +11,10 @@
 from machine import Pin, ADC
 import utime
 
-PIN_STATUS_LED = 7
-PIN_HV_DET_LED = 6
+PIN_STATUS_LED = 22
+PIN_HV_DET_LED = 28
 PIN_CHARGE_LED = 27
-PIN_ARM_SW = 28
+PIN_ARM_SW = 20
 PIN_PULSE_SW = 11
 PIN_CHARGED = 18
 # CHARGED lands on two Pico pads: GP18 (U1.24) and GP26/ADC0 (U1.31). Both

@@ -31,7 +31,7 @@
 #   TRIG_IN to +3V3. An idle input reads 0 and the LED stays dark, which looks
 #   identical to a broken board.
 #
-# It CANNOT make high voltage: GP20 (HVPWM) and GP14 (HVPULSE) are never
+# It CANNOT make high voltage: GP16 (HVPWM) and GP14 (HVPULSE) are never
 # referenced, so both stay high-Z and R5/R10 hold the Q3/Q4 gates at GND.
 # tests/test_bringup_firmware.py enforces that.
 #
@@ -43,7 +43,7 @@ import utime
 
 PIN_TRIG = 0          # GP0, U2's output -- the buffered trigger
 PIN_LOOP_SRC = 1      # GP1, on J203.2, one jumper away from TRIG_IN on J203.1
-PIN_STATUS_LED = 7
+PIN_STATUS_LED = 22
 
 SETTLE_MS = 5
 IDLE_SAMPLE_MS = 500

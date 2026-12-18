@@ -158,9 +158,14 @@ that is not one rectangle:
 - **Body**: 40.010 × 125.000, y 45.272 … **170.272**. Anything mechanical —
   enclosure fit, edge clearance — registers to the body edge at y = 170.272, not
   to the overall extent.
-- **SMA tab**, south: projects 5.000 mm below the body, 15.780 mm wide at the tip
-  (x 116.500 … 132.280), tapering to 15.240 at the shoulder. Carries `J101`, the
+- **SMA tab**, south: projects 5.000 mm below the body, 16.000 mm wide
+  (x 116.390 … 132.390), straight sides with 0.5 mm 45° chamfers at the tip and
+  the shoulder (it tapered with fillets before 2026-12-18). Carries `J101`, the
   HV output.
+- **Corners are 45° chamfers, no arcs** (2026-12-18): 2.5 mm on the north-west,
+  south-west and south-east corners (`MH3` sits on the old 4 mm arc's centre, so
+  a 4 mm chamfer would cut its pad), 1 mm on the north-east corner and the four
+  USB-notch corners.
 - **USB access notch**, north: 12.000 mm wide × 13.928 mm deep
   (x 118.390 … 130.390, y 45.272 … 59.200), open to the north edge and centred on
   x = 124.390. It clears the Pico's USB connector — `U1`'s courtyard starts at
@@ -224,8 +229,9 @@ placed there must stay below 11 mm.
 > The MH footprints are `MountingHole_3.2mm_M3`, sized for M3, not #4. Reconcile
 > before ordering hardware.
 
-Silk carries a full witness outline: a rounded rectangle from (107.14, 120.522)
-to (141.64, 170.022) with 2.75 mm corners, plus a deliberate gap in the south
+Silk carries a full witness outline: a rectangle from (107.14, 120.522)
+to (141.64, 170.022) with 2.75 mm 45° chamfered corners (the shield's own
+corners are rounded; the witness follows the board's no-arc rule), plus a deliberate gap in the south
 edge between x = 118.2 and x = 130.6 where `J101` passes through the wall.
 
 Hammond's 3D models are gitignored — they are not under this project's licence.
@@ -267,7 +273,8 @@ are chamfered too. The B.Cu `HV_OUT` polygon continues past the vias and covers
 both `J101` shell pads, running under the F.Cu centre pin and `C3`'s `HV_RAIL`
 pad. It replaces the single 1 mm B.Cu bridge track, which was removed. Both
 remaining track T-joins (the `HV_RTN` trunk at y = 139.31 and the `HV_SENSE` trunk at
-y = 152.02) and the `PRI_CLAMP` fork above `Q1` have 1 mm teardrop-style fillet arcs.
+y = 152.02) and the `PRI_CLAMP` fork above `Q1` had 1 mm teardrop-style fillet arcs; since
+2026-12-18 they are 45° chamfer flares.
 
 **Return trunk on the axis.** `HV_RTN` is one straight 1.0 mm line at
 x = 124.4 from `Q1.2` to `C3`. It passes through `SW3`'s `HV_RTN` pads and runs
@@ -327,8 +334,9 @@ with the shield off.
 the isolation section). `Q1`, the SMA pads and the header pin-1 pads are
 rounded rectangles.
 
-**`J204` has a pin legend** on the top silk: `3V3`, `CHG` (`CHARGED` out),
-`PLS` (`HVPULSE` in), `PWM` (`HVPWM` in), `GND`.
+**`J204` has a pin legend** on the top silk: `PLS` (`HVPULSE` in), `3V3`,
+`CHG` (`CHARGED` out), `PWM` (`HVPWM` in), `GND`. Pin order changed
+2026-12-18; see below.
 
 ---
 
@@ -381,10 +389,11 @@ where a via is wholly inside the fill on both layers, off pads, off the
 Pico's underside test points and off silk). "Rebuild generators" in the board
 editor replaces them with KiCad's own pattern; check silk and DRC afterwards.
 
-**Corners are arcs.** New routing is drawn with tangent fillets (1.0 mm where
-it fits, 0.5–0.6 mm otherwise) and the remaining two-segment corners were
-rounded by `tools/layout/fillet_loop.py`. T-junctions and corners inside pads
-are left as they are.
+**No arcs (2026-12-18, supersedes the fillet pass).** Every track, outline
+and silk corner is a straight 45° segment. 90° track arcs became chords
+(a chamfer), 45° arcs became the sharp corner at their tangent intersection.
+The only 90° track corners left are inside pads. Teardrops are straight
+(`td_curve_segcount` 0).
 
 **Trigger buffer cluster** (`U2`, `C6`, `R14`–`R16`) is re-laid on a grid:
 `U2` pin 4, `R15`, `R16` and `J203` pin 1 share x = 111.0. `+3V3` reaches `U2`
@@ -420,6 +429,38 @@ The scripts that did this are in `tools/layout/` (gitignored): `rt.py`
 `q2_shift.py`, `silk_pass.py`, `stitch_gen.py`, `render.py`. They were applied
 in that order and are not meant to be run again on the saved board, except
 `silk_pass.py`, `stitch_gen.py` and `render.py`, which are re-runnable.
+
+---
+
+## GPIO remap and logic re-route, 2026-12-18
+
+Each logic net now leaves the Pico pad that faces its part, so the logic half
+routes on F.Cu only, with no vias and no crossings.
+
+| Net | Was | Is | Pad | Goes to |
+|---|---|---|---|---|
+| `HV_DET_LED` | GP6 | **GP28** | `U1.34` | `R11`/`LED1`, east |
+| `CHARGE_LED` | GP27 | GP27 | `U1.32` | `R12`/`LED2`, east |
+| `STATUS_LED` | GP7 | **GP22** | `U1.29` | `R13`/`LED3`, east |
+| `ARM_SW` | GP28 | **GP20** | `U1.26` | `SW2`, east, same y |
+| `PULSE_SW` | GP11 | GP11 | `U1.15` | `SW1`, west, same y |
+| `HVPWM` | GP20 | **GP16** | `U1.21` | `J204.4` |
+| `HVPULSE` | GP14 | GP14 | `U1.19` | `J204.1` |
+| `CHARGED` | GP18 + GP26 | GP18 + GP26 | `U1.24`, `U1.31` | `J204.3` |
+
+GP6 and GP7 (`U1.9`, `U1.10`) are now no-connects. Firmware (`firmware/c/picoemp.c`
+and every MicroPython script, the board #1 ones included) uses the new numbers, so
+**Rev A board #1 needs the old numbers** (6/7/20/28) if it is ever run again.
+The no-HV test now forbids the literals 16 and 14.
+
+**`J204` is `HVPULSE`, `+3V3`, `CHARGED`, `HVPWM`, `GND`** (pins 1–5), so each pin
+sits over its load: pin 1 straight down to `D3`, pin 3 straight down to `Q1` pin 5
+between `D4`'s pads, pin 2 to `D4`/`R6`, pin 4 to `D5`.
+
+Routes under the module: `+3V3` tees off the `C6`→`U1.36` diagonal at x = 120.3 and
+runs south between `U1.20` and the SWCLK pad; `CHARGED` runs from `U1.31` down
+x = 125.66, between the module's GND and SWDIO pads, and `U1.24` joins it with a 45°
+entry. `TRIG_IN` is the only logic net left on B.Cu.
 
 ---
 
