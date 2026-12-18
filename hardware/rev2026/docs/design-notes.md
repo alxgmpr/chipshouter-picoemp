@@ -13,8 +13,8 @@ that PDF disagree, the PDF wins.
 ## What the board is
 
 A KiCad 10 port and rework of the ChipShouter-PicoEMP REV04. Two copper layers,
-1.6 mm thick, 52 footprints (45 SMD, 4 through-hole, 3 mounting holes),
-52 schematic components across 64 nets.
+1.6 mm thick, 51 footprints (45 SMD, 4 through-hole, 2 mounting holes),
+51 schematic components across 64 nets. (`MH3` was removed 2026-12-18.)
 
 It charges a 0.47 µF capacitor to roughly 250 V and dumps it through an IGBT
 into an injection coil.
@@ -152,7 +152,8 @@ is on `J201` is presented directly to the USB connector's VBUS pin.
 
 ## Board outline
 
-**40.010 × 130.000 mm overall** (x 104.390 … 144.400, y 45.272 … 175.272), but
+**40.000 × 130.000 mm overall** (x 104.390 … 144.390, y 45.272 … 175.272), mirror-
+symmetric about x = 124.390 since 2026-12-18, but
 that is not one rectangle:
 
 - **Body**: 40.010 × 125.000, y 45.272 … **170.272**. Anything mechanical —
@@ -162,7 +163,10 @@ that is not one rectangle:
   (x 116.500 … 132.280), tapering to 15.240 at the shoulder. Carries `J101`, the
   HV output.
 - **The routed outline keeps its rounded corners** — the no-arc rule
-  (2026-12-18) is for copper only.
+  (2026-12-18) is for copper only. North corners are r = 1, south body corners
+  r = 4. The north-west corner was r = 4 around `MH3` until that hole went
+  (2026-12-18); the north-east corner's end points were off by up to 0.026 mm
+  and were squared to x = 144.390, y = 45.272 at the same time.
 - **USB access notch**, north: 12.000 mm wide × 13.928 mm deep
   (x 118.390 … 130.390, y 45.272 … 59.200), open to the north edge and centred on
   x = 124.390. It clears the Pico's USB connector — `U1`'s courtyard starts at
@@ -221,7 +225,8 @@ placed there must stay below 11 mm.
 > coordinates MH1 (136.140, 126.022) and MH2 (112.640, 164.522). Placing them
 > from raw model coordinates puts them on the opposite diagonal, and **no
 > rotation fixes a diagonal** — only a flip, so the box would screw on from the
-> underside. MH3 (108.390, 49.272) is unrelated to the shield.
+> underside. MH3 (108.390, 49.272) was unrelated to the shield and was removed
+> on 2026-12-18.
 >
 > The MH footprints are `MountingHole_3.2mm_M3`, sized for M3, not #4. Reconcile
 > before ordering hardware.
@@ -380,7 +385,8 @@ only through a neck (`U2` pin 3, and four in the driver stage).
 
 **Stitching is a KiCad Via Stitching generator** — one `via_stitch` group on
 GND, Poisson layout, 1.5 mm pitch, 0.6/0.3 vias, outline (104.69, 45.57) to
-(144.09, 128.0). `kicad-cli` cannot rebuild generators, so the 346 member
+(144.09, 136.4) since 2026-12-18 (was 128.0). The group was lost in the
+2026-12-18 logic re-route and regenerated the same day with 474 members. `kicad-cli` cannot rebuild generators, so the member
 vias were placed by `tools/layout/stitch_gen.py` (Poisson-disc, kept only
 where a via is wholly inside the fill on both layers, off pads, off the
 Pico's underside test points and off silk). "Rebuild generators" in the board
@@ -459,6 +465,42 @@ Routes under the module: `+3V3` tees off the `C6`→`U1.36` diagonal at x = 120.
 runs south between `U1.20` and the SWCLK pad; `CHARGED` runs from `U1.31` down
 x = 125.66, between the module's GND and SWDIO pads, and `U1.24` joins it with a 45°
 entry. `TRIG_IN` is the only logic net left on B.Cu.
+
+---
+
+## Trigger SMA west, polygons and stitching, 2026-12-18
+
+**`MH3` is gone** (schematic and board, with its `#PWR03` GND symbol). Two
+mounting holes remain, both on the shield (`MH1`, `MH2`).
+
+**`J202` (trigger SMA) moved to the north-west edge** at (111.0, 45.272), same
+rotation; it was at (137.4, 45.272) east of the notch. x = 111.0 is the column of
+`R16.1` and `J203.1`, so `TRIG_IN` is the pad, a 0.6/0.3 via at (111.0, 51.75) and
+one straight B.Cu line down to `J203.1`. It is 0.38 mm west of the mirror image of
+the old position (111.38), to keep that line straight. The `.kicad_dru` edge-SMA
+rule names `J202` by reference and still applies.
+
+**`HV_RTN`, `PRI_CLAMP` and `+3V3` are copper polygons, not tracks.** Each net's
+F.Cu route was turned into zone outlines (`Poly <net>`, priority 10) that follow
+the old track centrelines and widths, include the pads the route touched, and
+have a 45° chamfer in every concave corner (leg 1.0 mm on `HV_RTN`, 0.6 mm on the
+other two): the T-joins, the track-into-pad flares and the bends. Their tracks
+and teardrops were deleted. These zones connect pads **solid**, through-hole
+included (`J204.2`, `J102.1`), as the tracks did; with reliefs, `J204.2` was left
+unconnected and `J102.1` starved. The GND pour keeps `thru_hole_only`.
+
+**The one other 3-way track junction** (`CHARGED`, under the Pico) has a
+chamfered `Join` zone over it. No other net has a 3-way join.
+
+**Stitching.** GND: see the generator note under Layout rework (474 vias, outline
+now down to the pour's south edge at y = 136.4). HV: the `HV_RTN` and `HV_OUT`
+F/B polygons are tied by a regular 1.1 mm grid of 0.8/0.4 vias wherever a via
+fits wholly inside both fills and 0.3 mm clear of every pad: 20 on `HV_RTN` (was
+10) and 5 on `HV_OUT`, plus the two `J101` shell vias that end tracks.
+
+Scripts (gitignored, in `tools/layout/`): `trig_west.py`, `polyize.py`
+(`--with shapely`), `stitch_drc_loop.py` → `stitch_gen.py`, `hv_stitch.py`.
+`polyize.py` and `hv_stitch.py` replace their own zones/vias on a rerun.
 
 ---
 

@@ -71,7 +71,7 @@ pads cover the SOD-323F land and extend past it; chosen from the two land
 patterns, not from the MM3Z18VB datasheet.
 
 **The stitching vias were not placed by KiCad.** The Via Stitching generator
-group is real, but `kicad-cli` cannot populate one, so its 346 members were
+group is real, but `kicad-cli` cannot populate one, so its 474 members were
 placed by script. "Rebuild generators" in the board editor replaces them with
 KiCad's own Poisson pattern — re-check DRC and silk afterwards.
 
