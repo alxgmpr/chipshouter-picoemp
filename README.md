@@ -24,7 +24,8 @@ written down and enforced.
 
 * **Two upstream bugs fixed** — `R9` carried `R4`'s part data (75 Ω MPN on a 2 k
   part), and `C5` had no value.
-* **A buffered trigger front-end** — a 74LVC1G17 Schmitt buffer with a series
+* **A buffered trigger front-end** — an SN74LV1T34 reduced-threshold buffer
+  (1.8 V, 3.3 V and 5 V triggers) with a series
   resistor and pulldown, plus an optional SMA input, instead of running the
   trigger straight into the Pico.
 * **A bigger HV shield.** The 5.08 mm Phoenix terminal block stands 10 mm above the

@@ -38,8 +38,9 @@ is the CAD, the part selection, and the mechanical fit.
 
 ## Added
 
-- **Trigger front end**: `U2` 74LVC1G17 Schmitt buffer, `R16` 100 Ω series,
-  `R14` 10 k pulldown, `C6` decoupling, `R15` 0 Ω bypass (DNP), and `J102`, a
+- **Trigger front end**: `U2` SN74LV1T34 reduced-threshold buffer (accepts
+  1.8, 3.3 and 5 V triggers), `R16` 100 Ω series,
+  `R14` 10 k pulldown, `C6` decoupling, `R15` 0 Ω bypass (DNP), and `J202`, a
   second SMA for the trigger input.
 - **A pytest design-rule harness** and a documented `.kicad_dru` with
   the HV isolation barrier, HV-to-edge, and intra-HV rules — each carrying its

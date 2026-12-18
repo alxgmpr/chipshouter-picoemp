@@ -46,7 +46,8 @@ netclass. That class is exactly `HV_RAIL`, `HV_RTN`, `HV_RECT`, `HV_OUT`,
 
 **New in Rev-2026:**
 
-- **A buffered trigger front-end** — `U2` 74LVC1G17 Schmitt buffer, `R16` 100 R
+- **A buffered trigger front-end** — `U2` SN74LV1T34 reduced-threshold buffer
+  (74LVC1G17 Schmitt buffer on Rev A), `R16` 100 R
   series, `R14` 10 k pulldown, `C6` decoupling, `R15` 0 Ω bypass (DNP), and an
   optional SMA input at `J202`.
 - **`J102` upgraded to a Phoenix `MKDSN 1,5/2-5,08`** — 5.08 mm pitch, for

@@ -15028,7 +15028,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G17"
+		(property "Value" "SN74LV1T34"
 			(at 389.89 79.9398 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15049,7 +15049,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74LVC1G17.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lv1t34.pdf"
 			(at 378.46 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -15060,7 +15060,7 @@
 				)
 			)
 		)
-		(property "Description" "Single Schmitt-trigger buffer, non-inverting (Y=A), 1.65-5.5V VCC, 5.5V-tolerant input"
+		(property "Description" "Single buffer, non-inverting (Y=A), reduced-threshold input (VIH 1.39V max at 3.3V VCC), 5.5V-tolerant, no hysteresis"
 			(at 378.46 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -15071,7 +15071,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Nexperia"
+		(property "Manufacturer" "Texas Instruments"
 			(at -151.54 -6.18 0)
 			(hide yes)
 			(show_name no)
@@ -15082,7 +15082,7 @@
 				)
 			)
 		)
-		(property "MPN" "74LVC1G17GV,125"
+		(property "MPN" "SN74LV1T34DBVR"
 			(at -151.54 -6.18 0)
 			(hide yes)
 			(show_name no)
@@ -15093,7 +15093,7 @@
 				)
 			)
 		)
-		(property "DigiKey" "1727-6070-1-ND"
+		(property "DigiKey" "296-37176-1-ND"
 			(at -151.54 -6.18 0)
 			(hide yes)
 			(show_name no)

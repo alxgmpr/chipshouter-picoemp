@@ -103,15 +103,19 @@ buffered path from the header through `R16` and `U2` to GP0 carries DC, slow
 edges and short pulses. Everything entering through the **SMA** is untested, as
 are the DC levels (§5.1) and the Schmitt trip points (§5.2).
 
-**1.8 V triggers are marginal.** `U2` runs from 3V3, and its rising threshold
-scales with its supply. Nexperia Table 8 gives VT+ 1.29 / 1.5 / 1.71 V
-(min / typ / max) at VCC = 3.0 V; interpolating toward 4.5 V puts the 3.3 V
-maximum near 1.84 V and typical near 1.6 V. A full-swing 1.8 V edge clears the
-typical value but not the guaranteed maximum, and a loaded 1.8 V output
-(VOH ≈ VCC − 0.45 V) can fall below even the minimum. 3.3 V and 5 V triggers
-are unaffected. Fitting `R15` in place of `U2` does not help: the RP2040's VIH
-is 2.0 V at 3.3 V IOVDD. §5.2 on board #1 will show where its trip point
-actually sits.
+**Rev B's trigger buffer has no hysteresis.** Rev A's `74LVC1G17` did not
+reliably accept 1.8 V triggers: at 3.3 V its VT+ reaches ~1.84 V worst case
+(Nexperia Table 8, 1.71 V max at 3.0 V, interpolated). Rev B uses the TI
+`SN74LV1T34` instead — same SOT-23-5 pinout, VIH 1.39 V max at 3–3.3 V over
+temperature (1.48 V at 3.6 V), input tolerant to 5.5 V — so 1.8, 3.3 and 5 V
+triggers are all in spec. The cost is the Schmitt input: the datasheet requires
+input edges of at most 20 ns/V (a 1.8 V edge must rise in ~36 ns). GPIO, FPGA,
+function-generator and scope-trigger outputs meet that easily. RC-filtered or
+slow analog-ish edges do not, and can make the output chatter. The Schmitt
+sibling `SN74LV1T17` would fix this but was not stocked at DigiKey or Mouser
+(2026-12-17). A TLV3501 comparator front-end (~$5.50) is the fallback if slow
+edges turn out to matter. Fitting `R15` in place of `U2` does not help 1.8 V:
+the RP2040's VIH is ~2.0 V at 3.3 V IOVDD.
 
 **No shipped firmware reads GP0.** `cspico_simple.py`, `bringup.py` and
 `chargetest.py` all ignore it, so the trigger does nothing on a board running

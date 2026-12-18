@@ -136,8 +136,9 @@ def test_mosfets_use_numeric_pin_symbol(syms):
 # pitch vs the KSC7xxJ land's 4.00mm -- a 12.5% mismatch). See the Task 8
 # report for the full comparison.
 #
-# Task 9 additions: U2 is the 74LVC1G17 Schmitt buffer in SOT-23-5 (verified
-# against the Nexperia 74LVC1G17GV,125 datasheet -- NOT the stock symbol's
+# Task 9 additions: U2 is the trigger buffer in SOT-23-5 -- the TI SN74LV1T34DBVR
+# since Rev B (74LVC1G17 on Rev A; same 1=NC 2=A 3=GND 4=Y 5=VCC pinout,
+# verified against both datasheets) -- NOT the stock symbol's
 # TI-only assumption, since SOT-23-5 single-gate logic pinouts are
 # vendor-specific). J4 reuses J1's SMA footprint (optional trigger
 # input). Both SMAs are the TE/Linx CONSMA020.062-G edge mount -- 500 V RMS,
@@ -264,7 +265,7 @@ def test_all_expected_refs_present(syms):
 
 def test_trigger_front_end_present(syms):
     by_ref = {s.ref: s for s in syms}
-    assert by_ref['U2'].value == '74LVC1G17'
+    assert by_ref['U2'].value == 'SN74LV1T34'
     assert by_ref['R16'].value == '100R'
     assert by_ref['R14'].value == '10k'
     assert by_ref['C6'].value == '100n'
