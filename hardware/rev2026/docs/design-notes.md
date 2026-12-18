@@ -389,8 +389,15 @@ are left as they are.
 `U2` pin 4, `R15`, `R16` and `J203` pin 1 share x = 111.0. `+3V3` reaches `U2`
 from a via at (117.4, 61.3).
 
-**LED rows** are at y = 83.7 (`LED1`/`R11` west, `LED2`/`R12` east, mirrored) and
-y = 89.2 (`LED3`/`R13`), each with its designators above and its label below.
+**LEDs are one column on the east strip** (2026-12-18), resistor inboard at
+x = 137.67 and LED outboard at x = 141.08: `LED1`/`R11` HIGH VOLT at y = 78.2,
+`LED2`/`R12` CHARGING at 83.7, `LED3`/`R13` STATUS at 89.2. Each row has its
+designators above and its label below. `ARM_SW` runs down x = 137.80 between
+the resistor pads. `HV_DET_LED` (U1 pad 9) and `STATUS_LED` (pad 10) come from
+the Pico's west pin row and must cross under the module to `R11`/`R13`; those two
+nets were left unrouted for a hand route. The 12 stitch
+vias that clashed with the new pads and silk were dropped from the generator; the
+vacated west strip keeps whatever stitching it already had.
 
 **Fiducials `FID1`–`FID3` are gone** from schematic and board — the board is
 hand-assembled.
