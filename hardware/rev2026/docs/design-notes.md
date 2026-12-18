@@ -158,14 +158,11 @@ that is not one rectangle:
 - **Body**: 40.010 × 125.000, y 45.272 … **170.272**. Anything mechanical —
   enclosure fit, edge clearance — registers to the body edge at y = 170.272, not
   to the overall extent.
-- **SMA tab**, south: projects 5.000 mm below the body, 16.000 mm wide
-  (x 116.390 … 132.390), straight sides with 0.5 mm 45° chamfers at the tip and
-  the shoulder (it tapered with fillets before 2026-12-18). Carries `J101`, the
+- **SMA tab**, south: projects 5.000 mm below the body, 15.780 mm wide at the tip
+  (x 116.500 … 132.280), tapering to 15.240 at the shoulder. Carries `J101`, the
   HV output.
-- **Corners are 45° chamfers, no arcs** (2026-12-18): 2.5 mm on the north-west,
-  south-west and south-east corners (`MH3` sits on the old 4 mm arc's centre, so
-  a 4 mm chamfer would cut its pad), 1 mm on the north-east corner and the four
-  USB-notch corners.
+- **The routed outline keeps its rounded corners** — the no-arc rule
+  (2026-12-18) is for copper only.
 - **USB access notch**, north: 12.000 mm wide × 13.928 mm deep
   (x 118.390 … 130.390, y 45.272 … 59.200), open to the north edge and centred on
   x = 124.390. It clears the Pico's USB connector — `U1`'s courtyard starts at
@@ -229,9 +226,9 @@ placed there must stay below 11 mm.
 > The MH footprints are `MountingHole_3.2mm_M3`, sized for M3, not #4. Reconcile
 > before ordering hardware.
 
-Silk carries a full witness outline: a rectangle from (107.14, 120.522)
-to (141.64, 170.022) with 2.75 mm 45° chamfered corners (the shield's own
-corners are rounded; the witness follows the board's no-arc rule), plus a deliberate gap in the south
+Silk carries a full witness outline: a rounded rectangle from (107.14, 120.522)
+to (141.64, 170.022) with 2.75 mm corners, matching the shield (it stays rounded
+under the no-arc copper rule), plus a deliberate gap in the south
 edge between x = 118.2 and x = 130.6 where `J101` passes through the wall.
 
 Hammond's 3D models are gitignored — they are not under this project's licence.
@@ -389,8 +386,9 @@ where a via is wholly inside the fill on both layers, off pads, off the
 Pico's underside test points and off silk). "Rebuild generators" in the board
 editor replaces them with KiCad's own pattern; check silk and DRC afterwards.
 
-**No arcs (2026-12-18, supersedes the fillet pass).** Every track, outline
-and silk corner is a straight 45° segment. 90° track arcs became chords
+**No track arcs (2026-12-18, supersedes the fillet pass).** Every track
+corner is a straight 45° segment. The board outline and the shield witness
+silk stay rounded. 90° track arcs became chords
 (a chamfer), 45° arcs became the sharp corner at their tangent intersection.
 The only 90° track corners left are inside pads. Teardrops are straight
 (`td_curve_segcount` 0).
