@@ -238,7 +238,7 @@ re-downloads and re-axes both.
 Placement and routing pass on the HV half, ordered by current: the discharge
 loop first, then the gate loop, charge path and sense chain. The HV half now has
 no back-layer crossings. The only B.Cu signal copper is the `J101` shell
-bridge, which was there before.
+bridge (a polygon since the smoothing pass below).
 
 **`T1`'s winding ends are reversed** (1↔4 and 2↔3). The schematic instance carries
 `(mirror x)` and was not rewired. Reversing both windings leaves
@@ -258,6 +258,15 @@ as a return plane, stitched by nine vias. `HV_RAIL` (`C3` → `J101` centre pin)
 on F.Cu only, because both of its pads are F-only. The filler applies the
 `.dru` clearances (0.8 mm RTN↔OUT/RAIL/SENSE, 1.0 mm barrier).
 `Q2`, `C3` and `J101` did not move.
+
+**Smoothing pass, same day.** Every zone outline has 45° chamfers in place of its
+90° corners, and the loop funnels into `J101` are true 45° tapers matched to the pad
+widths. The GND pour's outline now follows the board edge, so its bottom corners
+are chamfered too. The B.Cu `HV_OUT` polygon continues past the vias and covers
+both `J101` shell pads, running under the F.Cu centre pin and `C3`'s `HV_RAIL`
+pad. It replaces the single 1 mm B.Cu bridge track, which was removed. Both
+remaining track T-joins (the `HV_RTN` trunk at y = 139.31 and the `HV_SENSE` trunk at
+y = 152.02) and the `PRI_CLAMP` fork above `Q1` have 1 mm teardrop-style fillet arcs.
 
 **Return trunk on the axis.** `HV_RTN` is one straight 1.0 mm line at
 x = 124.4 from `Q1.2` to `C3`. It passes through `SW3`'s `HV_RTN` pads and runs
