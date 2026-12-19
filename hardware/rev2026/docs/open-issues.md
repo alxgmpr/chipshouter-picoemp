@@ -70,10 +70,11 @@ and cut. A BOM export needs a distributor line for them.
 pads cover the SOD-323F land and extend past it; chosen from the two land
 patterns, not from the MM3Z18VB datasheet.
 
-**The stitching vias were not placed by KiCad.** The Via Stitching generator
-group is real, but `kicad-cli` cannot populate one, so its 474 members were
-placed by script. "Rebuild generators" in the board editor replaces them with
-KiCad's own Poisson pattern — re-check DRC and silk afterwards.
+**100 GND stitch vias were removed from KiCad's pattern by script.** The user
+rebuilt the Via Stitching generator in KiCad on 2026-12-18 (611 vias); the ones
+inside the new `+3V3` and `PRI_CLAMP` zones were then deleted from the board and
+the group. Another "Rebuild generators" may put vias back inside those zones,
+where they connect on B.Cu only — re-check DRC after a rebuild.
 
 **Refs for `D3`/`D4`/`D5` sit at the shield rim.** There is no closer free
 spot; the rim rests on part of that text.
