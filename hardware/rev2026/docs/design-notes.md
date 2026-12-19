@@ -516,6 +516,45 @@ on a rerun).
 
 ---
 
+## HV return-path pass, 2026-12-19
+
+Starting point: the user's hand edit of 2026-12-19. Signal nets, `+3V3`, `PRI_CLAMP` and
+`HV_RTN` went back to tracks, `J201` moved to (138.64, 54.65), and the GND Via
+Stitching generator was removed (the board had 4 vias left). Two `HV_OUT`
+rectangles (F under `Q2`'s tab, B under `J101`) had no via between them, so DRC
+reported `J101`'s east shell pad and the B rectangle as unconnected.
+
+Each loop by current:
+
+- **Discharge loop** (`C3` → `J101` centre → coil → shell → `Q2` C–E → `C3`), the
+  only HV loop with real pulse current. Its return had become one 1 mm F.Cu
+  track from the emitter to `C3.1`. F.Cu can't be wider there: the band between `Q2`'s gate
+  pad and its tab is 2 mm, and 0.8 mm of it is RTN↔OUT clearance. Restored from
+  `cc306e0`: the F.Cu `HV_RTN` block (emitter → band → `C3.1` → `J102.1`), the B.Cu
+  `HV_RTN` plane under `Q2` and `C3`, the B.Cu `HV_OUT` plane under `J101`'s centre
+  pin and `C3`'s rail pad (the coil current returns directly under the
+  F.Cu rail), and the F.Cu `HV_RAIL` funnel into `J101`. `HV_RTN` and `HV_OUT` are
+  tied F↔B by `hv_stitch.py` (14 + 7 vias, 0.8/0.4). `J101`'s east F.Cu shell pad
+  has its 1 mm stub and via back. The user's own F.Cu `HV_OUT` zone and
+  `HV_RTN` tracks were kept. The new zones are priority 5.
+- **Primary loops** (`C1`/`C2`/`C5` → `T1`/`T2` primary → `Q3`/`Q4` → GND). On F.Cu alone,
+  `Q4`'s source reached `C2`/`C5` GND by a 20–22 mm detour around the `Q3_GATE`
+  and `T1_PRI_A` tracks (5–7 mm straight), and `Q3` → `C1` took 9.5 mm (5.5 mm straight).
+  One 0.6/0.3 GND via now sits beside each of `Q3.2`, `Q4.2`, `C1.1`, `C2.1` and
+  `C5.1`, so these loops close on the solid B.Cu pour directly under them.
+- **Gate loop** (`T1.2` → `R7` → `Q2` gate, return emitter → `D6` → `R8` → `T1.3`),
+  unchanged: two parallel lines about 2.5 mm apart over about 17 mm. The pitch is set by `D6`,
+  `T1` and `Q2`'s pins, and `R7` (10 Ω) dominates the loop's L/R.
+- **Charge loop** (`T2` sec → `D2` → `C3`, return via `SW3` and the trunk to `T2.3`),
+  unchanged. Its area (about 14 × 28 mm) is set by placement, with the sense chain
+  inside it; it carries mA-level flyback current.
+
+Scripts (gitignored, `tools/layout/`): `hv_return.py` (zones from `cc306e0`,
+`--j101-stub`), `hv_stitch.py`, `drv_return_vias.py`. All three are idempotent.
+Refill between them with `kicad-cli pcb drc --refill-zones --save-board`.
+
+---
+
 ## Cautions
 
 **Do not trust the as-received board's imported footprints.** At least one —
