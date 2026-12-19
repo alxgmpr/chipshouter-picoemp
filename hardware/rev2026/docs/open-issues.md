@@ -70,11 +70,11 @@ and cut. A BOM export needs a distributor line for them.
 pads cover the SOD-323F land and extend past it; chosen from the two land
 patterns, not from the MM3Z18VB datasheet.
 
-**The GND Via Stitching generator is gone (2026-12-19).** The user's hand edit of that day removed
-the generator and all of its vias. The board's only GND vias are now the SWD-pad via at
-(124.4, 108.4) and the five driver-stage return vias beside `Q3.2`, `Q4.2`, `C1.1`, `C2.1` and `C5.1`.
-The B.Cu GND pour reaches F.Cu through those and the through-hole GND pins. Rebuild the generator in KiCad
-(Poisson, 1.5 mm, 0.6/0.3) before fab. Keep it out of the `+3V3` and `PRI_CLAMP` copper, and re-check DRC afterwards.
+**GND stitching was rebuilt headless (2026-12-19).** `tools/layout/stitch_gen.py` regenerated the KiCad
+Via Stitching group (Poisson, 1.5 mm, 0.6/0.3, outline (104.69, 45.57) to (144.09, 136.4)): 397 vias,
+kept only where both GND fills cover the whole via. The 74 that landed under front silk are left out of
+the group. Another "Rebuild generators" in KiCad will put vias back under silk; drop those again with
+`tools/layout/stitch_exclude.py`, then re-check DRC.
 
 **Refs for `D3`/`D4`/`D5` sit at the shield rim.** There is no closer free
 spot; the rim rests on part of that text.
