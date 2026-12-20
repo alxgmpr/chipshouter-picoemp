@@ -29,4 +29,4 @@
 "SW3","TL3301AF160QJ","picoemp:SW_Push_ESwitch_TL3301AJ","TL3301AF160QJ","E-Switch","EG4374CT-ND","","1"
 "T1,T2","ATB322524","picoemp:ATB322524","ATB322524-0110-T000","TDK","445-8636-1-ND","","2"
 "U1","SC0915","Module:RaspberryPi_Pico_SMD_HandSolder","SC0915","Raspberry Pi","","","1"
-"U2","74LVC1G17","Package_TO_SOT_SMD:SOT-23-5_HandSoldering","74LVC1G17GV,125","Nexperia","1727-6070-1-ND","","1"
+"U2","SN74LV1T34","Package_TO_SOT_SMD:SOT-23-5_HandSoldering","SN74LV1T34DBVR","Texas Instruments","296-37176-1-ND","","1"
