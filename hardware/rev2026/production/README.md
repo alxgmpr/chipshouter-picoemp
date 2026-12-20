@@ -14,7 +14,7 @@ These outputs use the **2026-12-17 Rev B designators** — `J101` HV-out SMA,
 | `gerbers/` | 9 fab layers + PTH/NPTH Excellon drill and drill maps, plus the `.gbrjob` |
 | `picoemp-rev2026-gerbers.zip` | the same, zipped for upload |
 | `bom.csv` | 31 lines, 46 placed parts, with MPN / Manufacturer / DigiKey and a DNP column |
-| `positions.csv` | 48 entries — 46 parts + 2 mounting holes (MH3 removed) |
+| `positions.csv` | 49 entries — 46 parts + 3 mounting holes |
 | `netlist.ipc` | IPC-D-356 netlist for bare-board electrical test |
 
 ## ⚠️ Before ordering
@@ -32,7 +32,7 @@ These outputs use the **2026-12-17 Rev B designators** — `J101` HV-out SMA,
 - **Silk is an outline font (Obel Mono ExtraBold).** The gerbers carry it as
   polygons, so the fab needs nothing; KiCad needs the font installed to show
   or re-plot it correctly.
-- **570 vias**: 543 at 0.6/0.3 mm, 27 at 0.8/0.4 mm. No fiducials.
+- **562 vias**: 535 at 0.6/0.3 mm, 27 at 0.8/0.4 mm. No fiducials.
 - **`J203` and `J204` have no MPN.** Generic 2.54 mm headers, cut from a strip.
 
 ## Regenerating

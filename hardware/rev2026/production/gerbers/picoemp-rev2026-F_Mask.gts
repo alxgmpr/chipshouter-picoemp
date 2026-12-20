@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.99.0-6870-gb7066f8863*%
-%TF.CreationDate,2026-12-20T10:17:02-07:00*%
+%TF.CreationDate,2026-12-20T10:33:40-07:00*%
 %TF.ProjectId,picoemp-rev2026,7069636f-656d-4702-9d72-657632303236,A*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.99.0-6870-gb7066f8863) date 2026-12-20 10:17:02*
+G04 Created by KiCad (PCBNEW 10.99.0-6870-gb7066f8863) date 2026-12-20 10:33:40*
 %MOMM*%
 %LPD*%
 G01*
@@ -311,6 +311,9 @@ X106400000Y-56225000D03*
 X106400000Y-58050000D03*
 %TD*%
 D24*
+%TO.C,MH3*%
+X141000000Y-70000000D03*
+%TD*%
 %TO.C,MH1*%
 X136140000Y-126022000D03*
 %TD*%

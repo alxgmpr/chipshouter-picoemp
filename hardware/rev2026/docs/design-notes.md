@@ -13,8 +13,9 @@ that PDF disagree, the PDF wins.
 ## What the board is
 
 A KiCad 10 port and rework of the ChipShouter-PicoEMP REV04. Two copper layers,
-1.6 mm thick, 51 footprints (45 SMD, 4 through-hole, 2 mounting holes),
-51 schematic components across 64 nets. (`MH3` was removed 2026-12-18.)
+1.6 mm thick, 52 footprints (45 SMD, 4 through-hole, 3 mounting holes),
+52 schematic components across 64 nets. (The old north-west `MH3` was removed
+2026-12-18; a new `MH3` went on the east edge 2026-12-20.)
 
 It charges a 0.47 µF capacitor to roughly 250 V and dumps it through an IGBT
 into an injection coil.
@@ -560,6 +561,18 @@ Scripts (gitignored, `tools/layout/`): `hv_return.py` (zones from `cc306e0`,
 Refill between them with `kicad-cli pcb drc --refill-zones --save-board`.
 
 ---
+
+## East mounting hole MH3, 2026-12-20
+
+With only the two shield screws (`MH1`, `MH2`, both south) the north ~75 mm,
+which carries the USB plug, `J201` leads and the `J202` cable, had no support.
+**`MH3`** (`MountingHole_3.2mm_M3`, NPTH, no pad) sits at **(141.0, 70.0)**,
+between `D1` and `LED1`, east of `U1`: 3.39 mm to the east edge, 1.6 mm
+courtyard gap to `U1`, more than 3 mm to any non-GND copper so an M3 head
+(Ø5.5) lands on masked GND pour only. Eight stitching vias within 3 mm were
+dropped and added to the generator's excluded positions, so a KiCad "Rebuild
+generators" will not put them back. It reuses the `MH3` designator; notes
+before 2026-12-20 mean the removed north-west hole at (108.39, 49.27).
 
 ## Cautions
 
