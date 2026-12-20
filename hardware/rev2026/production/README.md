@@ -32,7 +32,7 @@ These outputs use the **2026-12-17 Rev B designators** — `J101` HV-out SMA,
 - **Silk is an outline font (Obel Mono ExtraBold).** The gerbers carry it as
   polygons, so the fab needs nothing; KiCad needs the font installed to show
   or re-plot it correctly.
-- **574 vias**, all 0.6/0.3 mm (GND stitching plus HV_RTN and signal vias). No fiducials.
+- **570 vias**: 543 at 0.6/0.3 mm, 27 at 0.8/0.4 mm. No fiducials.
 - **`J203` and `J204` have no MPN.** Generic 2.54 mm headers, cut from a strip.
 
 ## Regenerating
